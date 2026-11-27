@@ -1826,6 +1826,19 @@ service cloud.firestore {
             }
         }
 
+        // Count one client visit when the same client has multiple service records
+        // registered at the exact same date and time.
+        function getUniqueServedRecords(records) {
+            const seenVisits = new Set();
+            return (records || []).filter(r => {
+                const clientKey = r.clientId || r.id;
+                const visitKey = `${clientKey}|${r.date || ''}|${r.time || ''}`;
+                if (seenVisits.has(visitKey)) return false;
+                seenVisits.add(visitKey);
+                return true;
+            });
+        }
+
         // --- DASHBOARD RENDERING & PROFESSIONAL PEAK HOURS HEATMAP ---
         function renderDashboard() {
             const filter = document.getElementById('dashboard-period-filter')?.value || 'today';
@@ -1875,7 +1888,8 @@ service cloud.firestore {
                 : `${filteredRecords.length} recorded transactions`;
             document.getElementById('dash-total-expenses').textContent = formatMoney(totalExp);
             document.getElementById('dash-net-profit').textContent = formatMoney(netProf);
-            document.getElementById('dash-total-clients').textContent = filteredRecords.length;
+            const uniqueServedRecords = getUniqueServedRecords(filteredRecords);
+            document.getElementById('dash-total-clients').textContent = uniqueServedRecords.length;
 
             document.getElementById('dash-momopay-total').textContent = formatMoney(momoTotal);
             document.getElementById('dash-momopay-pct').textContent = totalRev ? `${Math.round((momoTotal / totalRev) * 100)}% of revenue` : '0%';
@@ -1887,7 +1901,7 @@ service cloud.firestore {
             renderRevenueTimelineChart(filteredRecords);
 
             // Render Professional Heatmap (07:00 - 22:00)
-            renderPeakHoursHeatmapChart(filteredRecords);
+            renderPeakHoursHeatmapChart(uniqueServedRecords);
         }
 
         function renderRevenueTimelineChart(records) {
@@ -3810,7 +3824,7 @@ service cloud.firestore {
             filtered.forEach(l => {
                 let catBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-500/10 text-blue-600">Info</span>';
                 if(l.action.toLowerCase().includes('deleted')) {
-                    catBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-red-500/10 text-red-600">Security / Delete</span>';
+                    catBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-red-500/10 text-red-600">Delete</span>';
                 } else if(l.action.toLowerCase().includes('created') || l.action.toLowerCase().includes('added')) {
                     catBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/10 text-emerald-600">Creation</span>';
                 }
