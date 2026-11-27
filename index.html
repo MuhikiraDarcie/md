@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MD Business Suite</title>
+    <title>Muhikira Darcie Ikoranabuhanga</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -194,14 +194,9 @@
         <!-- Sidebar Navigation -->
         <aside id="sidebar" class="w-72 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col transition-all duration-300 z-30 fixed lg:relative h-full -translate-x-full lg:translate-x-0 no-print">
             <div class="p-5 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-lg">
-                        MD
-                    </div>
-                    <div>
-                        <h1 class="font-extrabold text-base tracking-tight leading-tight text-gray-900 dark:text-white">Muhikira Darcie</h1>
-                        <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400">Business Suite</p>
-                    </div>
+                <div class="flex min-w-0 flex-col items-start justify-center gap-1.5 leading-none">
+                    <h1 class="m-0 text-[15px] sm:text-base font-extrabold tracking-tight leading-tight text-gray-900 dark:text-white whitespace-nowrap">Muhikira Darcie</h1>
+                    <p class="m-0 text-[11px] sm:text-xs font-extrabold tracking-[0.16em] leading-none text-emerald-500 dark:text-emerald-400">IKORANABUHANGA</p>
                 </div>
                 <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 hover:text-gray-700 dark:text-gray-400">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -238,10 +233,6 @@
                     <i class="fa-solid fa-receipt w-5 text-center text-lg"></i>
                     <span>Expenses & Net Profit</span>
                 </button>
-                <button onclick="switchTab('tax')" id="nav-tax" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all">
-                    <i class="fa-solid fa-diagram-project w-5 text-center text-lg"></i>
-                    <span>Business Projects</span>
-                </button>
                 <button onclick="switchTab('reports')" id="nav-reports" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all">
                     <i class="fa-solid fa-file-invoice-dollar w-5 text-center text-lg"></i>
                     <span>Export PDF & Statements</span>
@@ -249,6 +240,10 @@
                 <button onclick="switchTab('audit')" id="nav-audit" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all">
                     <i class="fa-solid fa-clock-rotate-left w-5 text-center text-lg"></i>
                     <span>Audit Trail Log</span>
+                </button>
+                <button onclick="switchTab('cloud')" id="nav-cloud" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all">
+                    <i class="fa-solid fa-cloud w-5 text-center text-lg"></i>
+                    <span>Firebase Cloud Database</span>
                 </button>
                 <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all">
                     <i class="fa-solid fa-gear w-5 text-center text-lg"></i>
@@ -525,7 +520,8 @@
                                     <label for="client-identity-search" class="block text-[10px] font-bold uppercase tracking-wide text-gray-500 mb-1.5">Find an existing client</label>
                                     <div class="relative">
                                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-gray-400 text-xs"></i>
-                                        <input type="search" id="client-identity-search" autocomplete="off" oninput="searchClientIdentity()" onfocus="searchClientIdentity()" placeholder="Type a name, phone number or MD client ID..." class="w-full pl-10 pr-4 py-3 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl text-sm">
+                                        <input type="search" id="client-identity-search" autocomplete="off" oninput="searchClientIdentity()" onfocus="searchClientIdentity()" placeholder="Type a name, phone number or MD client ID..." class="w-full pl-10 pr-12 py-3 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl text-sm">
+                                        <button type="button" onclick="clearClientSearch()" title="Clear search" class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 whitespace-nowrap">Clear search</button>
                                     </div>
                                     <div id="client-identity-results" class="hidden absolute z-30 top-full left-0 right-0 mt-1 max-h-64 overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-2xl"></div>
                                 </div>
@@ -729,8 +725,8 @@
                             <select id="expense-method" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl text-xs"><option>Cash</option><option>Momo</option><option>Bank</option><option>Card</option><option>Other</option></select>
                             <input type="text" id="expense-reference" placeholder="Auto-generated on save" readonly aria-readonly="true" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-xs font-mono text-gray-600 dark:text-gray-300 cursor-not-allowed">
                             <input type="text" id="expense-notes" placeholder="Notes (optional)" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl text-xs sm:col-span-2">
-                            <div class="flex gap-2">
-                                <input type="number" id="expense-amount" placeholder="Amount" min="0" required class="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl text-xs font-bold">
+                            <div class="flex gap-2 sm:col-span-2 min-w-0">
+                                <input type="number" id="expense-amount" placeholder="Amount (RWF)" min="0" step="any" required class="flex-1 min-w-0 px-4 py-3 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl text-base font-extrabold">
                                 <button type="submit" id="expense-submit-btn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold whitespace-nowrap">Add</button>
                                 <button type="button" id="expense-cancel-btn" onclick="resetExpenseForm()" class="hidden px-3 py-2 bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl text-xs font-bold whitespace-nowrap">Cancel</button>
                             </div>
@@ -754,54 +750,7 @@
                     </div>
                 </section>
 
-                <!-- TAB 7: BUSINESS PROJECTS -->
-                <section id="tab-tax" class="tab-content hidden space-y-6 max-w-6xl mx-auto">
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-800"><p class="text-[10px] uppercase font-bold text-gray-500">Total projects</p><p id="project-kpi-total" class="text-2xl font-black mt-1">0</p></div>
-                        <div class="bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-800"><p class="text-[10px] uppercase font-bold text-gray-500">In progress</p><p id="project-kpi-progress" class="text-2xl font-black mt-1 text-blue-600">0</p></div>
-                        <div class="bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-800"><p class="text-[10px] uppercase font-bold text-gray-500">Completed</p><p id="project-kpi-completed" class="text-2xl font-black mt-1 text-emerald-600">0</p></div>
-                        <div class="bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-800"><p class="text-[10px] uppercase font-bold text-gray-500">Total budget</p><p id="project-kpi-budget" class="text-xl font-black mt-1">0 RWF</p></div>
-                    </div>
 
-                    <div class="bg-white dark:bg-gray-900 p-5 sm:p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm space-y-5">
-                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-gray-200 dark:border-gray-800">
-                            <div><h3 class="text-lg font-bold text-gray-900 dark:text-white">Business Projects</h3><p class="text-xs text-gray-500">Plan, organize and monitor business projects, deadlines, budgets and progress. Project data is saved locally on this device.</p></div>
-                            <span class="text-[10px] font-bold px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-600 border border-blue-500/20"><i class="fa-solid fa-hard-drive mr-1"></i> LOCAL PROJECT TRACKER</span>
-                        </div>
-
-                        <form id="project-form" onsubmit="handleProjectSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
-                            <input type="hidden" id="editing-project-id">
-                            <input id="project-name" required maxlength="120" placeholder="Project name *" class="px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs lg:col-span-2">
-                            <select id="project-category" class="px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"><option>Business Development</option><option>IT & Technology</option><option>Marketing</option><option>Operations</option><option>Customer Service</option><option>Product / Inventory</option><option>Other</option></select>
-                            <input id="project-owner" placeholder="Person responsible" class="px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <div><label for="project-start" class="block text-[10px] font-bold text-gray-500 mb-1">Start date</label><input type="date" id="project-start" class="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"></div>
-                            <div><label for="project-deadline" class="block text-[10px] font-bold text-gray-500 mb-1">Target completion</label><input type="date" id="project-deadline" class="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"></div>
-                            <input type="number" id="project-budget" min="0" step="any" placeholder="Estimated budget (RWF)" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <select id="project-status" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"><option>Planning</option><option>In Progress</option><option>On Hold</option><option>Completed</option><option>Cancelled</option></select>
-                            <div class="sm:col-span-2 lg:col-span-4">
-                                <div class="flex items-center justify-between mb-1"><label for="project-progress" class="text-[10px] font-bold text-gray-500">Progress</label><span id="project-progress-value" class="text-[10px] font-bold text-blue-600">0%</span></div>
-                                <input type="range" id="project-progress" min="0" max="100" step="5" value="0" oninput="document.getElementById('project-progress-value').textContent=this.value+'%'" class="w-full accent-emerald-600">
-                            </div>
-                            <textarea id="project-description" rows="2" placeholder="Project objectives, scope or notes..." class="sm:col-span-2 lg:col-span-4 px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"></textarea>
-                            <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap gap-2">
-                                <button type="submit" id="project-submit-btn" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold"><i class="fa-solid fa-plus mr-1"></i> Save Project</button>
-                                <button type="button" id="project-cancel-btn" onclick="resetProjectForm()" class="hidden px-4 py-2.5 bg-gray-200 dark:bg-gray-700 rounded-lg text-xs font-bold">Cancel edit</button>
-                            </div>
-                        </form>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <input id="project-search" oninput="renderProjectsTable()" placeholder="Search project, owner or category..." class="sm:col-span-2 px-3 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-xs">
-                            <select id="project-filter-status" onchange="renderProjectsTable()" class="px-3 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-xs"><option value="ALL">All project statuses</option><option>Planning</option><option>In Progress</option><option>On Hold</option><option>Completed</option><option>Cancelled</option></select>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full min-w-[850px] text-left text-xs border-collapse">
-                                <thead><tr class="bg-gray-100 dark:bg-gray-800 text-gray-500 uppercase"><th class="p-3">Project</th><th class="p-3">Responsible</th><th class="p-3">Timeline</th><th class="p-3 text-right">Budget</th><th class="p-3">Progress</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Actions</th></tr></thead>
-                                <tbody id="projects-table-body" class="divide-y divide-gray-100 dark:divide-gray-800"></tbody>
-                            </table>
-                        </div>
-                        <p class="text-[10px] text-gray-400">Project records are stored in this browser's local storage and are included in the application's existing local backup data.</p>
-                    </div>
-                </section>
 
                 <!-- TAB 8: EXPORT PDF & STATEMENTS -->
                 <section id="tab-reports" class="tab-content hidden space-y-6">
@@ -860,10 +809,7 @@
                     <div class="flex justify-center">
                         <div id="pdf-report-document" class="w-full max-w-[210mm] bg-white text-gray-900 p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-xl space-y-5">
                             <div class="flex justify-between items-start border-b-2 border-emerald-500 pb-6">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-12 h-12 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-lg shadow">
-                                        MD
-                                    </div>
+                                <div class="flex items-center">
                                     <div>
                                         <h1 class="text-2xl font-black tracking-tight text-gray-900">MUHIKIRA DARCIE</h1>
                                         <p class="text-xs font-bold text-emerald-600 uppercase" id="pdf-header-subtitle">Official Operations & Financial Statement</p>
@@ -996,7 +942,7 @@
                             </section>
                             <div class="pt-6 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-gray-500 gap-2">
                                 <p>Prepared by: <span id="pdf-footer-author" class="text-gray-900 font-semibold">Muhikira Darcie</span></p>
-                                <p class="font-mono text-[10px]">MD Business Suite</p>
+                                <p class="font-mono text-[10px]">MD IKORANABUHANGA</p>
                             </div>
                         </div>
                     </div>
@@ -1069,6 +1015,124 @@
                     </div>
                 </section>
 
+                <!-- FIREBASE CLOUD DATABASE: separate home sidebar destination -->
+                <section id="tab-cloud" class="tab-content hidden max-w-4xl mx-auto space-y-6">
+                    <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-5 sm:p-6 shadow-sm space-y-5">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Firebase Cloud Database</h3>
+                            <p class="text-xs text-gray-500 mt-1">Manage authenticated cloud synchronisation, account access and database security.</p>
+                        </div>
+                        <!-- Firebase Cloud Database: privacy, confidentiality, integrity and authenticity -->
+                        <section class="p-5 sm:p-6 rounded-2xl border border-blue-500/25 bg-blue-500/[0.04] dark:bg-blue-500/[0.06] space-y-5">
+                            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400"><i class="fa-solid fa-shield-halved"></i></span>
+                                        <div>
+                                            <h4 class="font-extrabold text-sm text-gray-900 dark:text-white">Firebase Cloud Database</h4>
+                                            <p class="text-[10px] uppercase tracking-wider font-bold text-blue-600 dark:text-blue-400 mt-0.5">Secure data synchronisation</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-3 max-w-2xl">Synchronise business records across your trusted devices using an authenticated, account-isolated Firestore workspace.</p>
+                                </div>
+                                <span id="firebase-connection-badge" class="shrink-0 text-[10px] font-bold px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-600">Not configured</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="text-[10px] font-bold uppercase tracking-wide text-gray-500">Firebase API Key
+                                    <input id="firebase-api-key" type="text" autocomplete="off" placeholder="AIza..." class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
+                                </label>
+                                <label class="text-[10px] font-bold uppercase tracking-wide text-gray-500">Project ID
+                                    <input id="firebase-project-id" type="text" autocomplete="off" placeholder="your-project-id" class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
+                                </label>
+                                <label class="text-[10px] font-bold uppercase tracking-wide text-gray-500">Auth Domain
+                                    <input id="firebase-auth-domain" type="text" autocomplete="off" placeholder="your-project.firebaseapp.com" class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
+                                </label>
+                                <label class="text-[10px] font-bold uppercase tracking-wide text-gray-500">App ID
+                                    <input id="firebase-app-id" type="text" autocomplete="off" placeholder="1:...:web:..." class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
+                                </label>
+                                <label class="text-[10px] font-bold uppercase tracking-wide text-gray-500 sm:col-span-2">Messaging Sender ID <span class="normal-case font-medium">(optional)</span>
+                                    <input id="firebase-sender-id" type="text" autocomplete="off" placeholder="Sender ID" class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
+                                </label>
+                            </div>
+
+                            <div class="rounded-xl border border-blue-500/20 bg-white/70 dark:bg-gray-950/50 p-4 space-y-3">
+                                <div>
+                                    <h5 class="text-xs font-extrabold text-gray-900 dark:text-white"><i class="fa-solid fa-user-lock text-blue-500 mr-1.5"></i>Verified account access</h5>
+                                    <p class="text-[10px] text-gray-500 mt-1">Use your own account. Email verification is required before this app loads or synchronises cloud records.</p>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <input id="firebase-email" type="email" autocomplete="username" placeholder="Account email address" class="px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs">
+                                    <input id="firebase-password" type="password" autocomplete="current-password" placeholder="Password (minimum 6 characters)" class="px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs">
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="saveFirebaseConfigAndConnect()" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Save Configuration</button>
+                                    <button type="button" onclick="firebaseCreateAccount()" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Create Account</button>
+                                    <button type="button" onclick="firebaseSignIn()" class="px-4 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold">Sign In</button>
+                                    <button type="button" onclick="firebaseResendVerification()" class="px-4 py-2.5 rounded-lg border border-blue-500/30 text-blue-700 dark:text-blue-300 text-xs font-bold">Resend Verification</button>
+                                    <button type="button" onclick="firebaseResetPassword()" class="px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-xs font-bold">Reset Password</button>
+                                    <button type="button" onclick="firebaseSignOut()" class="px-4 py-2.5 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white text-xs font-bold">Sign Out</button>
+                                </div>
+                                <p id="firebase-account-status" aria-live="polite" class="text-[11px] text-gray-500">Enter your Firebase web app configuration, then create an account or sign in. Cloud access is restricted to a verified account.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+                                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-lock mr-1"></i> Privacy & confidentiality</p>
+                                    <p class="text-[11px] text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">Each signed-in account reads and writes only inside its own user data path. Do not share passwords, client information, exports or access to trusted devices.</p>
+                                </div>
+                                <div class="rounded-xl border border-blue-500/20 bg-blue-500/5 p-4">
+                                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300"><i class="fa-solid fa-fingerprint mr-1"></i> Integrity & authenticity</p>
+                                    <p class="text-[11px] text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">Authentication identifies the account. Firestore Security Rules enforce account ownership. Keep audit history and backups, and review unexpected changes promptly.</p>
+                                </div>
+                            </div>
+
+                            <details class="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
+                                <summary class="cursor-pointer select-none px-4 py-3 text-xs font-bold text-gray-800 dark:text-gray-200">Deployment requirement: Firestore Security Rules</summary>
+                                <div class="px-4 pb-4 space-y-3">
+                                    <p class="text-[11px] text-gray-500 leading-relaxed">Publish these rules in Firebase Console → Firestore Database → Rules. They deny public access and allow a signed-in user to access only documents under their own <code>users/{userId}</code> path. Do not rely on the interface alone for database security.</p>
+                                    <pre id="firebase-security-rules" class="max-h-72 overflow-auto whitespace-pre text-[10px] leading-relaxed rounded-lg bg-gray-950 text-emerald-300 p-3">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+    }
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+    }
+    // All other paths are denied by default.
+  }
+}</pre>
+                                    <button type="button" onclick="copyFirebaseSecurityRules()" class="px-3 py-2 rounded-lg bg-gray-900 dark:bg-gray-700 text-white text-[11px] font-bold"><i class="fa-regular fa-copy mr-1"></i> Copy Security Rules</button>
+                                    <p class="text-[10px] text-amber-700 dark:text-amber-300"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Publish and test the rules in your Firebase project. Until then, the app cannot guarantee that cloud data is private.</p>
+                                </div>
+                            </details>
+
+                            <p class="text-[10px] text-gray-500 leading-relaxed"><i class="fa-solid fa-circle-info mr-1 text-blue-500"></i> Firebase web configuration values identify your project; they are not passwords. Security depends on Authentication, correctly published Firestore Rules, account protection and secure device practices. Local browser backups remain on this device and are not protected by Firestore Rules.</p>
+                        </section>
+
+                        <!-- Destructive cloud reset -->
+                        <section class="rounded-2xl border border-rose-500/30 bg-rose-500/[0.04] p-5 space-y-3">
+                            <div class="flex items-start gap-3">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600"><i class="fa-solid fa-database"></i></span>
+                                <div>
+                                    <h4 class="text-sm font-extrabold text-rose-700 dark:text-rose-400">Reset Firebase Cloud Database</h4>
+                                    <p class="text-[11px] text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">Permanently delete all business data stored in this signed-in account's Firestore workspace and clear this browser's local business-data backup. Your Firebase project configuration and sign-in account will remain unchanged.</p>
+                                </div>
+                            </div>
+                            <div class="rounded-xl bg-rose-500/5 border border-rose-500/20 p-3 text-[11px] text-gray-600 dark:text-gray-300">
+                                <strong class="text-rose-700 dark:text-rose-400">This cannot be undone.</strong>
+                                The reset includes client records, clients, expenses, inventory, stock movements, bookings, projects, classroom agenda, audit history, report journals and saved app preferences for this account. Export a backup first if you may need the existing data.
+                            </div>
+                            <button type="button" id="firebase-reset-button" onclick="resetFirebaseCloudDatabase()" class="px-4 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-extrabold"><i class="fa-solid fa-trash-can mr-1.5"></i> Reset Cloud Database & Start Fresh</button>
+                            <p id="firebase-reset-status" aria-live="polite" class="text-[10px] text-gray-500">Available only while signed in to the Firebase account whose data you intend to erase.</p>
+                        </section>
+
+                    </div>
+                </section>
+
                 <!-- TAB 10: APP SETTINGS -->
                 <section id="tab-settings" class="tab-content hidden max-w-4xl mx-auto space-y-6">
                     <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 lg:p-8 shadow-sm space-y-8">
@@ -1118,49 +1182,6 @@
                                 <option value="lg">Comfortable (Large)</option>
                             </select>
                         </div>
-
-                        <!-- Firebase Cloud Database -->
-                        <section class="p-5 rounded-2xl border border-blue-500/25 bg-blue-500/5 space-y-4">
-                            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                                <div>
-                                    <h4 class="font-bold text-sm text-gray-900 dark:text-white"><i class="fa-solid fa-cloud text-blue-500 mr-2"></i>Firebase Cloud Database</h4>
-                                    <p class="text-xs text-gray-500 mt-1">Sync client records, bookings, inventory, expenses, projects, reports and audit history across your devices.</p>
-                                </div>
-                                <span id="firebase-connection-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600">Not configured</span>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <label class="text-[10px] font-bold uppercase text-gray-500">Firebase API Key
-                                    <input id="firebase-api-key" type="text" autocomplete="off" placeholder="AIza..." class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
-                                </label>
-                                <label class="text-[10px] font-bold uppercase text-gray-500">Project ID
-                                    <input id="firebase-project-id" type="text" autocomplete="off" placeholder="your-project-id" class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
-                                </label>
-                                <label class="text-[10px] font-bold uppercase text-gray-500">Auth Domain
-                                    <input id="firebase-auth-domain" type="text" autocomplete="off" placeholder="your-project.firebaseapp.com" class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
-                                </label>
-                                <label class="text-[10px] font-bold uppercase text-gray-500">App ID
-                                    <input id="firebase-app-id" type="text" autocomplete="off" placeholder="1:...:web:..." class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
-                                </label>
-                                <label class="text-[10px] font-bold uppercase text-gray-500">Messaging Sender ID (optional)
-                                    <input id="firebase-sender-id" type="text" autocomplete="off" placeholder="Sender ID" class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
-                                </label>
-                            </div>
-                            <div class="border-t border-blue-500/20 pt-4 space-y-3">
-                                <p class="text-xs font-bold text-gray-800 dark:text-gray-200">Secure account sign-in</p>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <input id="firebase-email" type="email" autocomplete="username" placeholder="Firebase account email" class="px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs">
-                                    <input id="firebase-password" type="password" autocomplete="current-password" placeholder="Password (minimum 6 characters)" class="px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs">
-                                </div>
-                                <div class="flex flex-wrap gap-2">
-                                    <button type="button" onclick="saveFirebaseConfigAndConnect()" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Save Config & Connect</button>
-                                    <button type="button" onclick="firebaseCreateAccount()" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Create Account</button>
-                                    <button type="button" onclick="firebaseSignIn()" class="px-4 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold">Sign In</button>
-                                    <button type="button" onclick="firebaseSignOut()" class="px-4 py-2.5 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white text-xs font-bold">Sign Out</button>
-                                </div>
-                                <p id="firebase-account-status" class="text-[11px] text-gray-500">Enter your Firebase web app configuration, then create an account or sign in. Your data is stored under your authenticated user account.</p>
-                            </div>
-                            <p class="text-[10px] text-gray-500 leading-relaxed">Local saving remains enabled for offline access. When connected, Firestore synchronizes your data automatically. Use the same Firebase project and account on every device.</p>
-                        </section>
 
                         <!-- Local offline data storage -->
                         <div class="p-5 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 space-y-2">
@@ -1362,6 +1383,7 @@
             reportJournals: {},
             bookings: [],
             projects: [],
+            classroomAgenda: [],
             auditLog: []
         };
 
@@ -1377,7 +1399,7 @@
         let cloudSaveTimer = null;
         let cloudListeners = [];
         const FIREBASE_CONFIG_KEY = 'mddr_firebase_config_v1';
-        const CLOUD_COLLECTIONS = ['records','clients','expenses','inventory','stockMovements','bookings','projects','auditLog'];
+        const CLOUD_COLLECTIONS = ['records','clients','expenses','inventory','stockMovements','bookings','projects','classroomAgenda','auditLog'];
         const CLOUD_COLLECTION_PATH = name => db.collection('users').doc(firebaseUser.uid).collection('appData').doc(name).collection('items');
 
         window.onload = function() {
@@ -1401,6 +1423,7 @@
                         reportJournals: data.reportJournals && typeof data.reportJournals === 'object' ? data.reportJournals : {},
                         bookings: Array.isArray(data.bookings) ? data.bookings : [],
                         projects: Array.isArray(data.projects) ? data.projects : [],
+                        classroomAgenda: Array.isArray(data.classroomAgenda) ? data.classroomAgenda : [],
                         auditLog: Array.isArray(data.auditLog) ? data.auditLog : []
                     };
                 }
@@ -1478,7 +1501,7 @@
         function logAudit(action) {
             if(!state.auditLog) state.auditLog = [];
             state.auditLog.unshift({
-                time: new Date().toLocaleString(),
+                time: formatDateTime24(new Date()),
                 role: 'Admin',
                 action: action
             });
@@ -1488,7 +1511,7 @@
         function initLiveClock() {
             setInterval(() => {
                 const now = new Date();
-                document.getElementById('live-clock-time').textContent = now.toLocaleTimeString();
+                document.getElementById('live-clock-time').textContent = now.toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
                 document.getElementById('live-clock-date').textContent = now.toLocaleDateString(undefined, {weekday:'short', year:'numeric', month:'short', day:'numeric'});
             }, 1000);
         }
@@ -1511,9 +1534,9 @@
                 crm: "CRM & Client Loyalty Directory",
                 inventory: "Stock & Inventory Management",
                 expenses: "Operational Expenses & Net Profit",
-                tax: "Business Projects",
                 reports: "Official Financial Report Generator",
                 audit: "System Audit Trail & Security Log",
+                cloud: "Firebase Cloud Database",
                 settings: "Application Settings & Configuration"
             };
             document.getElementById('page-title').textContent = titles[tabId] || "Muhikira Darcie";
@@ -1718,6 +1741,24 @@
             document.getElementById('client-identity-search').focus();
         }
 
+        function switchToManualClientEntry() {
+            document.getElementById('selected-client-id').value = '';
+            document.getElementById('client-identity-search').value = '';
+            document.getElementById('client-identity-results').classList.add('hidden');
+            document.getElementById('selected-client-card').classList.add('hidden');
+            document.getElementById('entry-name').readOnly = false;
+            document.getElementById('entry-phone').readOnly = false;
+            document.getElementById('entry-name').value = '';
+            document.getElementById('entry-phone').value = '';
+            const clientId = nextClientId();
+            const visitId = buildTransactionId();
+            document.getElementById('live-client-id').dataset.pendingId = clientId;
+            document.getElementById('live-transaction-id').dataset.pendingId = visitId;
+            document.getElementById('live-client-id').textContent = clientId;
+            document.getElementById('live-transaction-id').textContent = visitId;
+            document.getElementById('entry-name').focus();
+        }
+
         function searchClientIdentity() {
             const input = document.getElementById('client-identity-search');
             const panel = document.getElementById('client-identity-results');
@@ -1729,7 +1770,7 @@
                 return !q || textMatch || (qDigits.length > 0 && phoneDigits.includes(qDigits));
             }).sort((a,b) => a.name.localeCompare(b.name)).slice(0, 20);
             if (!clients.length) {
-                panel.innerHTML = `<div class="p-4 text-xs text-gray-500">${q ? 'No matching client found. Use “Register New Client” to create a separate identity.' : 'No saved clients yet. Register the first client to get started.'}</div>`;
+                panel.innerHTML = `<div class="p-4 text-xs text-gray-500">${q ? 'No matching client found.' : 'No saved clients yet.'}<button type="button" onclick="switchToManualClientEntry()" class="block mt-2 px-3 py-2 rounded-lg bg-emerald-600 text-white font-bold">Enter client information manually</button></div>`;
             } else {
                 panel.innerHTML = clients.map(c => {
                     const visits = (state.records || []).filter(r => r.clientId === c.id).length;
@@ -2072,7 +2113,7 @@
             const time = new Date().toTimeString().slice(0,5);
             product.qty = Number(product.qty || 0) - qty;
             state.stockMovements = state.stockMovements || [];
-            state.stockMovements.unshift({id:movementId, productId:product.id, productName:product.name, type:'Sale', qty:-qty, date:booking.date, reference:booking.id, note:`Completed product order for ${booking.name}`, recordedAt:new Date().toLocaleString(), linkedBookingId:booking.id});
+            state.stockMovements.unshift({id:movementId, productId:product.id, productName:product.name, type:'Sale', qty:-qty, date:booking.date, reference:booking.id, note:`Completed product order for ${booking.name}`, recordedAt:formatDateTime24(new Date()), linkedBookingId:booking.id});
             state.records = state.records || [];
             const saleRecord = {id:saleId, name:booking.name, phone:booking.phone, serviceType:'PRODUCT', service:product.name, amount:Number(booking.amount || (Number(product.price || 0) * qty)), method:booking.paymentMethod || 'Unspecified', date:booking.date, time, comment:`Product order ${booking.id}. SKU: ${product.sku || '—'}`, recordType:'Product Sale', bookingId:booking.id, productId:product.id, quantity:qty};
             state.records.unshift(saleRecord);
@@ -2134,7 +2175,7 @@
                 Object.assign(existing, {name, phone, type, item, date, status, amount, notes, productId, quantity, paymentMethod});
                 savedBooking = existing;
             } else {
-                const id = 'BK-' + Date.now().toString().slice(-6);
+                const id = generateUniqueReference('BK-', state.bookings || []);
                 savedBooking = { id, name, phone, type, item, date, status, amount, notes, productId, quantity, paymentMethod, created: new Date().toLocaleDateString() };
                 state.bookings.unshift(savedBooking);
             }
@@ -2335,7 +2376,7 @@
                         linkedProduct.qty = Math.max(0, Number(linkedProduct.qty || 0) - productQty / Math.max(1, Number(linkedProduct.itemsPerUnit || 1)));
                         state.stockMovements = state.stockMovements || [];
                         newSaleMovementId = 'MOV-' + Date.now().toString().slice(-8);
-                        state.stockMovements.unshift({id:newSaleMovementId, productId:linkedProduct.id, productName:linkedProduct.name, type:'Sale', qty:-(productQty / Math.max(1, Number(linkedProduct.itemsPerUnit || 1))), date, reference:editingId, note:`Inventory-linked sale: ${productQty} sellable unit(s) to ${name}`, recordedAt:new Date().toLocaleString(), linkedSaleRecordId:editingId});
+                        state.stockMovements.unshift({id:newSaleMovementId, productId:linkedProduct.id, productName:linkedProduct.name, type:'Sale', qty:-(productQty / Math.max(1, Number(linkedProduct.itemsPerUnit || 1))), date, reference:editingId, note:`Inventory-linked sale: ${productQty} sellable unit(s) to ${name}`, recordedAt:formatDateTime24(new Date()), linkedSaleRecordId:editingId});
                         logAudit(`Inventory sale ${editingId}: ${productQty} ${formatInventoryUnit(linkedProduct.type)} of ${linkedProduct.name}; stock reduced.`);
                     }
                     state.records[idx] = { ...state.records[idx], clientId: client.id, name, phone, serviceType, service, amount, method, date, time, comment,
@@ -2351,7 +2392,7 @@
                     linkedProduct.qty = Math.max(0, Number(linkedProduct.qty || 0) - productQty / Math.max(1, Number(linkedProduct.itemsPerUnit || 1)));
                     state.stockMovements = state.stockMovements || [];
                     const movementId = 'MOV-' + Date.now().toString().slice(-8);
-                    state.stockMovements.unshift({id:movementId, productId:linkedProduct.id, productName:linkedProduct.name, type:'Sale', qty:-(productQty / Math.max(1, Number(linkedProduct.itemsPerUnit || 1))), date, reference:id, note:`Inventory-linked sale: ${productQty} sellable unit(s) to ${name}`, recordedAt:new Date().toLocaleString(), linkedSaleRecordId:id});
+                    state.stockMovements.unshift({id:movementId, productId:linkedProduct.id, productName:linkedProduct.name, type:'Sale', qty:-(productQty / Math.max(1, Number(linkedProduct.itemsPerUnit || 1))), date, reference:id, note:`Inventory-linked sale: ${productQty} sellable unit(s) to ${name}`, recordedAt:formatDateTime24(new Date()), linkedSaleRecordId:id});
                     newRecord.stockMovementId = movementId;
                     logAudit(`Inventory sale ${id}: ${productQty} sellable unit(s) of ${linkedProduct.name}; stock deducted using ${Math.max(1, Number(linkedProduct.itemsPerUnit || 1))} sellable unit(s) per ${formatInventoryUnit(linkedProduct.type)}.`);
                 }
@@ -2803,7 +2844,7 @@
                 state.inventory.unshift({id, name, sku, category, supplier, type, qty, cost, price, reorderLevel, itemsPerUnit, location, createdAt:new Date().toISOString()});
                 if (qty > 0) {
                     state.stockMovements = state.stockMovements || [];
-                    state.stockMovements.unshift({id:'MOV-'+Date.now(), productId:id, productName:name, type:'Opening Balance', qty, date:new Date().toISOString().slice(0,10), reference:'Opening stock', note:'Initial quantity at product creation', recordedAt:new Date().toLocaleString()});
+                    state.stockMovements.unshift({id:'MOV-'+Date.now(), productId:id, productName:name, type:'Opening Balance', qty, date:new Date().toISOString().slice(0,10), reference:'Opening stock', note:'Initial quantity at product creation', recordedAt:formatDateTime24(new Date())});
                 }
                 logAudit(`Added inventory product ${name} (Qty: ${qty})`);
                 showToast(`Added ${name} to inventory`, 'success');
@@ -2857,7 +2898,7 @@
             if (Number(item.qty || 0) + delta < 0) { showToast('Insufficient stock for this issue.', 'alert'); return; }
             item.qty = Number(item.qty || 0) + delta;
             state.stockMovements = state.stockMovements || [];
-            state.stockMovements.unshift({id:'MOV-'+Date.now(), productId:id, productName:item.name, type:delta > 0 ? 'Quick stock in' : 'Quick stock out', qty:Math.abs(delta), date:new Date().toISOString().slice(0,10), reference:'Quick adjustment', note:'Quick adjustment control', recordedAt:new Date().toLocaleString()});
+            state.stockMovements.unshift({id:'MOV-'+Date.now(), productId:id, productName:item.name, type:delta > 0 ? 'Quick stock in' : 'Quick stock out', qty:Math.abs(delta), date:new Date().toISOString().slice(0,10), reference:'Quick adjustment', note:'Quick adjustment control', recordedAt:formatDateTime24(new Date())});
             saveState(); renderInventoryTable();
         }
 
@@ -2908,7 +2949,7 @@
             }
             item.qty = Number(item.qty || 0) + (isOut ? -qty : qty);
             state.stockMovements = state.stockMovements || [];
-            state.stockMovements.unshift({id:'MOV-'+Date.now(), productId:id, productName:item.name, type, qty:(isOut ? -qty : qty), date, reference, note, unitCost, totalCost, recordedAt:new Date().toLocaleString()});
+            state.stockMovements.unshift({id:'MOV-'+Date.now(), productId:id, productName:item.name, type, qty:(isOut ? -qty : qty), date, reference, note, unitCost, totalCost, recordedAt:formatDateTime24(new Date())});
             logAudit(`Posted ${type} movement for ${item.name}: ${qty}${type === 'Purchase' ? ` at ${formatMoney(unitCost)} per unit` : ''}`);
             saveState();
             const movementForm=document.querySelector('#inventory-movement-panel form'); if(movementForm) movementForm.reset();
@@ -3199,6 +3240,103 @@
             const csv=rows.map(row=>row.map(cell=>`"${String(cell??'').replace(/"/g,'""')}"`).join(',')).join('\r\n'); const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}); const url=URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download=`MDDR_Business_Insights_${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url); showToast('Business insights exported as CSV','success');
         }
 
+        // --- CLASSROOM LEARNING AGENDA ---
+        function clearClientSearch() {
+            const search=document.getElementById('client-identity-search');
+            if(search) search.value='';
+            const results=document.getElementById('client-identity-results');
+            if(results) results.classList.add('hidden');
+            if(search) search.focus();
+        }
+        function formatDateTime24(value) {
+            if(!value) return '';
+            const d=new Date(value);
+            if(Number.isNaN(d.getTime())) return String(value);
+            return d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',hour12:false});
+        }
+        function resetClassroomForm() {
+            const form=document.getElementById('classroom-form');
+            if(form) form.reset();
+            document.getElementById('classroom-edit-id').value='';
+            document.getElementById('classroom-duration').value=45;
+            document.getElementById('classroom-status').value='Planned';
+            document.getElementById('classroom-save-btn').innerHTML='<i class="fa-solid fa-plus mr-1"></i> Save learning session';
+            document.getElementById('classroom-cancel-btn').classList.add('hidden');
+        }
+        function saveClassroomAgenda(e) {
+            e.preventDefault();
+            state.classroomAgenda=Array.isArray(state.classroomAgenda)?state.classroomAgenda:[];
+            const id=document.getElementById('classroom-edit-id').value;
+            const item={
+                id:id||'CLS-'+Date.now().toString(36).toUpperCase(),
+                topic:document.getElementById('classroom-topic').value.trim(),
+                area:document.getElementById('classroom-area').value,
+                date:document.getElementById('classroom-date').value,
+                duration:Math.max(5,Number(document.getElementById('classroom-duration').value)||45),
+                status:document.getElementById('classroom-status').value,
+                outcome:document.getElementById('classroom-outcome').value.trim(),
+                updatedAt:new Date().toISOString()
+            };
+            if(!item.topic) return;
+            const index=state.classroomAgenda.findIndex(x=>x.id===id);
+            if(index>=0) state.classroomAgenda[index]={...state.classroomAgenda[index],...item};
+            else state.classroomAgenda.unshift(item);
+            saveState();
+            resetClassroomForm();
+            showToast(index>=0?'Learning session updated.':'Learning session added.','success');
+        }
+        function editClassroomItem(id) {
+            const x=(state.classroomAgenda||[]).find(item=>item.id===id);
+            if(!x) return;
+            document.getElementById('classroom-edit-id').value=x.id;
+            document.getElementById('classroom-topic').value=x.topic||'';
+            document.getElementById('classroom-area').value=x.area||'IT Support';
+            document.getElementById('classroom-date').value=x.date||'';
+            document.getElementById('classroom-duration').value=x.duration||45;
+            document.getElementById('classroom-status').value=x.status||'Planned';
+            document.getElementById('classroom-outcome').value=x.outcome||'';
+            document.getElementById('classroom-save-btn').innerHTML='<i class="fa-solid fa-floppy-disk mr-1"></i> Update session';
+            document.getElementById('classroom-cancel-btn').classList.remove('hidden');
+            document.getElementById('classroom-form').scrollIntoView({behavior:'smooth',block:'center'});
+        }
+        function updateClassroomStatus(id,status) {
+            const x=(state.classroomAgenda||[]).find(item=>item.id===id);
+            if(!x) return;
+            x.status=status;
+            x.updatedAt=new Date().toISOString();
+            saveState(); renderClassroom();
+        }
+        function deleteClassroomItem(id) {
+            const x=(state.classroomAgenda||[]).find(item=>item.id===id);
+            if(!x||!confirm('Delete this learning session?')) return;
+            state.classroomAgenda=state.classroomAgenda.filter(item=>item.id!==id);
+            saveState(); renderClassroom(); showToast('Learning session deleted.','success');
+        }
+        function renderClassroom() {
+            const items=Array.isArray(state.classroomAgenda)?state.classroomAgenda:[];
+            const count=(status)=>items.filter(x=>x.status===status).length;
+            const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+            put('classroom-agenda-count',items.length); put('classroom-planned',count('Planned'));
+            put('classroom-progress',count('In Progress')); put('classroom-completed',count('Completed'));
+            const list=document.getElementById('classroom-agenda-list');
+            if(!list) return;
+            const filter=document.getElementById('classroom-filter')?.value||'ALL';
+            const shown=items.filter(x=>filter==='ALL'||x.status===filter).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+            if(!shown.length){list.innerHTML='<p class="text-xs text-gray-400 text-center py-8">No sessions in this view. Add a learning session to build your agenda.</p>';return;}
+            list.innerHTML=shown.map(x=>{
+                const tone=x.status==='Completed'?'emerald':x.status==='In Progress'?'blue':'amber';
+                const date=x.date?new Date(x.date+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'Date not set';
+                return `<article class="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                        <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><span class="text-[9px] uppercase font-extrabold tracking-wider text-emerald-600">${projectEscape(x.area||'Learning')}</span><span class="text-[9px] px-2 py-1 rounded-full bg-${tone}-500/10 text-${tone}-600 font-bold">${projectEscape(x.status||'Planned')}</span></div>
+                        <h5 class="font-bold text-sm text-gray-900 dark:text-white mt-1">${projectEscape(x.topic)}</h5>
+                        <p class="text-[10px] text-gray-500 mt-1"><i class="fa-regular fa-calendar mr-1"></i>${projectEscape(date)} <span class="mx-1">·</span><i class="fa-regular fa-clock mr-1"></i>${Number(x.duration)||45} min</p>
+                        ${x.outcome?`<p class="text-xs text-gray-600 dark:text-gray-300 mt-2">${projectEscape(x.outcome)}</p>`:''}</div>
+                        <div class="flex flex-wrap items-center gap-1 shrink-0"><select aria-label="Session status" onchange="updateClassroomStatus('${projectEscape(x.id)}',this.value)" class="max-w-[115px] text-[10px] px-2 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800"><option ${x.status==='Planned'?'selected':''}>Planned</option><option ${x.status==='In Progress'?'selected':''}>In Progress</option><option ${x.status==='Completed'?'selected':''}>Completed</option></select><button type="button" onclick="editClassroomItem('${projectEscape(x.id)}')" title="Edit" class="p-2 rounded-lg text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="deleteClassroomItem('${projectEscape(x.id)}')" title="Delete" class="p-2 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"><i class="fa-solid fa-trash"></i></button></div>
+                    </div></article>`;
+            }).join('');
+        }
+
         // --- BUSINESS PROJECTS MANAGEMENT ---
         function projectEscape(value) {
             return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -3216,6 +3354,7 @@
             e.preventDefault();
             state.projects=Array.isArray(state.projects)?state.projects:[];
             const editingId=document.getElementById('editing-project-id').value;
+            const previousProject=editingId?state.projects.find(p=>p.id===editingId):null;
             const project={
                 name:document.getElementById('project-name').value.trim(),
                 category:document.getElementById('project-category').value,
@@ -3233,12 +3372,15 @@
             if(editingId){
                 const index=state.projects.findIndex(p=>p.id===editingId);
                 if(index<0){showToast('Project could not be found.','alert');return;}
-                state.projects[index]={...state.projects[index],...project};
+                const activity=[...(state.projects[index].activity||[])];
+                activity.unshift({at:project.updatedAt,action:'Project updated',status:project.status,progress:project.progress,detail:`${previousProject?.status||'Planning'} → ${project.status} · ${project.progress}% complete`});
+                state.projects[index]={...state.projects[index],...project,activity:activity.slice(0,50)};
                 logAudit(`Updated business project: ${project.name}`);
                 showToast('Project updated successfully.','success');
             }else{
                 project.id='PRJ-'+Date.now().toString(36).toUpperCase();
                 project.createdAt=project.updatedAt;
+                project.activity=[{at:project.updatedAt,action:'Project created',status:project.status,progress:project.progress,detail:`Initial status: ${project.status} · ${project.progress}% complete`}];
                 state.projects.unshift(project);
                 logAudit(`Created business project: ${project.name}`);
                 showToast('Business project saved successfully.','success');
@@ -3283,6 +3425,13 @@
             set('project-kpi-progress',projects.filter(p=>p.status==='In Progress').length);
             set('project-kpi-completed',projects.filter(p=>p.status==='Completed').length);
             set('project-kpi-budget',formatMoney(totalBudget));
+            const syncBadge=document.getElementById('project-live-sync-status');
+            if(syncBadge){syncBadge.className=cloudSyncReady?'text-[10px] font-bold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20':'text-[10px] font-bold px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-600 border border-amber-500/20';syncBadge.innerHTML=cloudSyncReady?'<i class="fa-solid fa-cloud-arrow-up mr-1"></i> FIRESTORE LIVE SYNC':'<i class="fa-solid fa-hard-drive mr-1"></i> LOCAL MODE';}
+            const activityFeed=document.getElementById('project-activity-feed');
+            if(activityFeed){
+                const events=projects.flatMap(p=>(p.activity||[]).map(a=>({...a,projectName:p.name,projectId:p.id}))).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))).slice(0,12);
+                activityFeed.innerHTML=events.length?events.map(a=>`<div class="p-3 flex items-start gap-3"><span class="mt-0.5 w-7 h-7 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-chart-line text-xs"></i></span><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-xs font-bold text-gray-900 dark:text-white">${projectEscape(a.projectName)} <span class="font-normal text-gray-400">· ${projectEscape(a.action)}</span></p><time class="text-[10px] text-gray-400">${projectEscape(a.at?formatDateTime24(a.at):'')}</time></div><p class="text-[10px] text-gray-500 mt-1">${projectEscape(a.detail||a.status||'Project activity')}</p></div></div>`).join(''):'<p class="p-4 text-xs text-gray-400">No project activity yet. Create or update a project to start the live activity feed.</p>';
+            }
             const search=(document.getElementById('project-search')?.value||'').trim().toLowerCase();
             const status=document.getElementById('project-filter-status')?.value||'ALL';
             const filtered=projects.filter(p=>(status==='ALL'||p.status===status)&&[p.name,p.owner,p.category,p.description,p.id].some(v=>String(v||'').toLowerCase().includes(search)));
@@ -3317,7 +3466,7 @@
             state.reportJournals=state.reportJournals||{};
             state.reportJournals[reportJournalKey()]=document.getElementById('report-journal-input')?.value||'';
             saveState();
-            const status=document.getElementById('report-journal-saved'); if(status) status.textContent='Saved locally · '+new Date().toLocaleTimeString();
+            const status=document.getElementById('report-journal-saved'); if(status) status.textContent='Saved locally · '+new Date().toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
             renderReportJournalPreview();
         }
         function openBusinessJournal() {
@@ -3373,7 +3522,7 @@
         function saveReportJournalFromEditor(){
             const editor=document.getElementById('journal-editor-content'); const input=document.getElementById('report-journal-input');
             if(input && editor) input.value=editor.innerHTML||'';
-            saveReportJournal(); const status=document.getElementById('journal-word-status'); if(status) status.textContent='Saved · '+new Date().toLocaleTimeString();
+            saveReportJournal(); const status=document.getElementById('journal-word-status'); if(status) status.textContent='Saved · '+new Date().toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
         }
         function saveBusinessJournalEditor(){saveReportJournalFromEditor();showToast('Business journal saved locally','success');}
 
@@ -3433,7 +3582,7 @@
 
             document.getElementById('pdf-header-subtitle').textContent = customMemo;
             document.getElementById('pdf-footer-author').textContent = customAuthor;
-            document.getElementById('pdf-generated-at').textContent = new Date().toLocaleString();
+            document.getElementById('pdf-generated-at').textContent = formatDateTime24(new Date());
 
             const totalRev = reportRecords.reduce((sum, r) => sum + (parseFloat(r.amount) || 0), 0);
             const totalExp = reportExpenses.reduce((sum, e) => sum + (parseFloat(e.amount) || 0), 0);
@@ -3783,13 +3932,20 @@
                 firebaseAuth = firebase.auth();
                 db = firebase.firestore();
                 firebaseAuth.onAuthStateChanged(user => {
-                    firebaseUser = user || null;
-                    if(user) startFirestoreListeners();
-                    else {
-                        cloudSyncReady = false;
-                        cloudListeners.forEach(unsubscribe => { try { unsubscribe(); } catch(e) {} });
-                        cloudListeners = [];
-                        firebaseSetStatus('Firebase is configured. Sign in to synchronize your private business data.');
+                    cloudListeners.forEach(unsubscribe => { try { unsubscribe(); } catch(e) {} });
+                    cloudListeners = [];
+                    cloudSyncReady = false;
+                    cloudBaseline = null;
+                    if(user && user.emailVerified) {
+                        firebaseUser = user;
+                        startFirestoreListeners();
+                    } else {
+                        firebaseUser = null;
+                        if(user && !user.emailVerified) {
+                            firebaseSetStatus('Email verification is required. Verify your email, then sign in.', false, true);
+                        } else {
+                            firebaseSetStatus('Firebase is configured. Sign in with your verified account to access private cloud data.');
+                        }
                     }
                 });
                 firebaseSetStatus('Firebase configured. Sign in with your account to start synchronization.');
@@ -3823,8 +3979,11 @@
             if(!firebaseAuth) { showToast('Save valid Firebase configuration first.', 'alert'); return; }
             if(!email || password.length < 6) { showToast('Enter a valid email and a password of at least 6 characters.', 'alert'); return; }
             try {
-                await firebaseAuth.createUserWithEmailAndPassword(email, password);
-                showToast('Account created. Cloud synchronization is starting.', 'success');
+                const credential = await firebaseAuth.createUserWithEmailAndPassword(email, password);
+                await credential.user.sendEmailVerification();
+                await firebaseAuth.signOut();
+                showToast('Account created. Check your email and verify it before signing in.', 'success');
+                firebaseSetStatus('Verification email sent. Verify your email address, then sign in to enable cloud access.');
             } catch(error) {
                 console.error(error);
                 showToast(firebaseAuthErrorMessage(error), 'alert');
@@ -3838,11 +3997,73 @@
             if(!firebaseAuth) { showToast('Save valid Firebase configuration first.', 'alert'); return; }
             if(!email || !password) { showToast('Enter your account email and password.', 'alert'); return; }
             try {
-                await firebaseAuth.signInWithEmailAndPassword(email, password);
-                showToast('Signed in. Connecting to Firestore...', 'success');
+                const credential = await firebaseAuth.signInWithEmailAndPassword(email, password);
+                await credential.user.reload();
+                if(!credential.user.emailVerified) {
+                    await credential.user.sendEmailVerification();
+                    await firebaseAuth.signOut();
+                    firebaseSetStatus('Your email is not verified. A new verification email has been sent.', false, true);
+                    showToast('Verify your email before accessing cloud data.', 'alert');
+                    return;
+                }
+                showToast('Verified account accepted. Connecting to Firestore...', 'success');
             } catch(error) {
                 console.error(error);
                 showToast(firebaseAuthErrorMessage(error), 'alert');
+            }
+        }
+
+        async function firebaseResendVerification() {
+            if(!firebaseAuth) initializeFirebaseFromSavedConfig();
+            const email = document.getElementById('firebase-email').value.trim();
+            const password = document.getElementById('firebase-password').value;
+            if(!firebaseAuth || !email || !password) {
+                showToast('Enter your account email and password first.', 'alert');
+                return;
+            }
+            try {
+                const credential = await firebaseAuth.signInWithEmailAndPassword(email, password);
+                await credential.user.reload();
+                if(credential.user.emailVerified) {
+                    showToast('This email is already verified. Sign in to continue.', 'success');
+                } else {
+                    await credential.user.sendEmailVerification();
+                    showToast('Verification email sent. Check your inbox.', 'success');
+                }
+                await firebaseAuth.signOut();
+            } catch(error) {
+                showToast(firebaseAuthErrorMessage(error), 'alert');
+            }
+        }
+
+        async function firebaseResetPassword() {
+            if(!firebaseAuth) initializeFirebaseFromSavedConfig();
+            const email = document.getElementById('firebase-email').value.trim();
+            if(!firebaseAuth || !email) {
+                showToast('Enter your account email address first.', 'alert');
+                return;
+            }
+            try {
+                await firebaseAuth.sendPasswordResetEmail(email);
+                showToast('Password reset instructions sent to your email.', 'success');
+            } catch(error) {
+                showToast(firebaseAuthErrorMessage(error), 'alert');
+            }
+        }
+
+        async function copyFirebaseSecurityRules() {
+            const rules = document.getElementById('firebase-security-rules')?.textContent || '';
+            try {
+                await navigator.clipboard.writeText(rules);
+                showToast('Firestore Security Rules copied.', 'success');
+            } catch(error) {
+                const field = document.createElement('textarea');
+                field.value = rules;
+                document.body.appendChild(field);
+                field.select();
+                const copied = document.execCommand('copy');
+                field.remove();
+                showToast(copied ? 'Firestore Security Rules copied.' : 'Select and copy the rules manually.', copied ? 'success' : 'alert');
             }
         }
 
@@ -3852,9 +4073,107 @@
                 await firebaseAuth.signOut();
                 cloudSyncReady = false;
                 cloudBaseline = null;
+                firebaseUser = null;
+                cloudListeners.forEach(unsubscribe => { try { unsubscribe(); } catch(e) {} });
+                cloudListeners = [];
                 firebaseSetStatus('Signed out. This device will continue saving locally.');
                 showToast('Signed out of Firebase.', 'success');
             } catch(error) { showToast(firebaseAuthErrorMessage(error), 'alert'); }
+        }
+
+        async function deleteFirestoreCollectionContents(collectionRef) {
+            // Delete in bounded batches so collections larger than Firestore's
+            // 500-write batch limit can also be cleared safely.
+            while(true) {
+                const snapshot = await collectionRef.limit(400).get();
+                if(snapshot.empty) break;
+                const batch = db.batch();
+                snapshot.docs.forEach(doc => batch.delete(doc.ref));
+                await batch.commit();
+                if(snapshot.size < 400) break;
+            }
+        }
+
+        async function resetFirebaseCloudDatabase() {
+            const button = document.getElementById('firebase-reset-button');
+            const status = document.getElementById('firebase-reset-status');
+            if(!firebaseUser || !db || !cloudSyncReady) {
+                showToast('Sign in to the verified Firebase account and wait for cloud sync before resetting.', 'alert');
+                return;
+            }
+
+            const accountLabel = firebaseUser.email || firebaseUser.uid;
+            const confirmation = prompt(
+                'PERMANENT DATABASE RESET\n\nThis will delete all business data in the Firestore workspace for ' +
+                accountLabel +
+                ' AND clear this browser’s local business-data backup.\n\nType DELETE ALL DATA to continue:'
+            );
+            if(confirmation !== 'DELETE ALL DATA') {
+                if(confirmation !== null) showToast('Reset cancelled. The confirmation text did not match.', 'info');
+                return;
+            }
+            if(!confirm('FINAL WARNING: All cloud business records and the local backup will be permanently erased. Continue?')) return;
+
+            const originalLabel = button ? button.innerHTML : '';
+            if(button) { button.disabled = true; button.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Resetting database...'; }
+            if(status) status.textContent = 'Reset in progress. Do not close or reload this page.';
+            try {
+                // Stop listeners and pending writes first; otherwise a listener or
+                // delayed save could repopulate data while deletion is underway.
+                if(cloudSaveTimer) { clearTimeout(cloudSaveTimer); cloudSaveTimer = null; }
+                cloudSyncReady = false;
+                cloudSyncInProgress = false;
+                applyingCloudSnapshot = true;
+                cloudListeners.forEach(unsubscribe => { try { unsubscribe(); } catch(e) {} });
+                cloudListeners = [];
+
+                const appDataRef = db.collection('users').doc(firebaseUser.uid).collection('appData');
+                for(const name of CLOUD_COLLECTIONS.concat(['reportJournals'])) {
+                    await deleteFirestoreCollectionContents(appDataRef.doc(name).collection('items'));
+                }
+                await appDataRef.doc('settings').delete().catch(error => {
+                    if(error.code !== 'not-found') throw error;
+                });
+
+                // Clear the local copy as well, so old offline data cannot be
+                // uploaded again when the account reconnects.
+                state = {
+                    currency: 'RWF',
+                    fontSize: 'md',
+                    records: [],
+                    clients: [],
+                    expenses: [],
+                    inventory: [],
+                    stockMovements: [],
+                    reportJournals: {},
+                    bookings: [],
+                    projects: [],
+                    classroomAgenda: [],
+                    auditLog: []
+                };
+                cloudBaseline = null;
+                localStorage.removeItem('mddr_offline_state_v1');
+                refreshAllViews();
+                try {
+                    localStorage.setItem('mddr_offline_state_v1', JSON.stringify(state));
+                } catch(storageError) {
+                    console.warn('Could not recreate the empty local backup:', storageError);
+                }
+
+                applyingCloudSnapshot = false;
+                startFirestoreListeners();
+                if(status) status.textContent = 'Reset completed. Cloud workspace and local business data are empty; ready for new records.';
+                showToast('Firebase database reset successfully. You can start from scratch.', 'success');
+            } catch(error) {
+                console.error('Firebase database reset failed:', error);
+                applyingCloudSnapshot = false;
+                cloudSyncReady = false;
+                if(status) status.textContent = 'Reset failed: ' + error.message + '. Check Firestore permissions and reconnect before trying again.';
+                firebaseSetStatus('Database reset failed: ' + error.message, false, true);
+                showToast('Database reset failed. Some data may remain; check Firebase permissions and retry.', 'alert');
+            } finally {
+                if(button) { button.disabled = false; button.innerHTML = originalLabel; }
+            }
         }
 
         function firebaseAuthErrorMessage(error) {
