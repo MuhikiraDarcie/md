@@ -318,7 +318,7 @@
                         </div>
                         <div class="bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
                             <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Expenses</p>
-                            <h4 class="text-xl font-black text-red-500 mt-1" id="dash-total-expenses">0 RWF</h4>
+                            <h4 class="text-xl font-black text-rose-600 mt-1" id="dash-total-expenses">0 RWF</h4>
                             <p class="text-[11px] text-gray-400 mt-1">Operational outlays</p>
                         </div>
                         <div class="bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
@@ -410,7 +410,7 @@
                                 <input type="date" id="filter-date-from" onchange="renderRecordsTable()" class="bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg px-2 py-1">
                                 <span>to</span>
                                 <input type="date" id="filter-date-to" onchange="renderRecordsTable()" class="bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg px-2 py-1">
-                                <button onclick="clearDateFilter()" class="text-red-500 hover:underline ml-1">Reset</button>
+                                <button onclick="clearDateFilter()" class="text-rose-600 hover:underline ml-1">Reset</button>
                             </div>
                             <div class="text-gray-500 font-medium">Showing <span id="records-count" class="font-bold text-emerald-600">0</span> records</div>
                         </div>
@@ -657,7 +657,7 @@
                     <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm space-y-5">
                         <div class="flex flex-col sm:flex-row justify-between gap-3 pb-4 border-b border-gray-200 dark:border-gray-800">
                             <div><h3 class="text-lg font-bold">Inventory & Stock Management</h3><p class="text-xs text-gray-500">Product catalogue, stock receipts, issues, reorder levels, valuation and movement history.</p></div>
-                            <div id="low-stock-alert-banner" class="hidden px-3 py-2 bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 rounded-xl text-xs font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i><span id="low-stock-count-badge">0 items require attention</span></div>
+                            <div id="low-stock-alert-banner" class="hidden px-3 py-2 bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-600 rounded-xl text-xs font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i><span id="low-stock-count-badge">0 items require attention</span></div>
                         </div>
                         <form id="inventory-form" onsubmit="handleInventorySubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
                             <input type="hidden" id="editing-inv-id">
@@ -913,7 +913,7 @@
                                     <h4 class="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-2">
                                         <i class="fa-solid fa-receipt text-rose-600"></i> Operational Expenses Ledger
                                     </h4>
-                                    <span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full" id="pdf-expenses-summary-badge">Total Outlays: 0 RWF</span>
+                                    <span class="text-xs font-bold text-rose-600 bg-rose-100 px-2.5 py-0.5 rounded-full" id="pdf-expenses-summary-badge">Total Outlays: 0 RWF</span>
                                 </div>
                                 <div class="border border-rose-200 rounded-xl p-4 bg-rose-50/20 space-y-3">
                                     <div class="overflow-x-auto">
@@ -960,7 +960,7 @@
                                 <button onclick="exportAuditCSV()" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 rounded-xl text-xs font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1">
                                     <i class="fa-solid fa-file-csv"></i> Export CSV
                                 </button>
-                                <button onclick="clearAuditLog()" class="px-3 py-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl text-xs font-bold flex items-center gap-1">
+                                <button onclick="clearAuditLog()" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold flex items-center gap-1">
                                     <i class="fa-solid fa-trash-can"></i> Clear Log
                                 </button>
                             </div>
@@ -978,7 +978,7 @@
                             </div>
                             <div class="p-4 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
                                 <p class="text-[11px] font-bold uppercase text-gray-400">Deletions / Security Events</p>
-                                <p class="text-xl font-black text-red-500 mt-1" id="audit-danger-count">0</p>
+                                <p class="text-xl font-black text-rose-600 mt-1" id="audit-danger-count">0</p>
                             </div>
                         </div>
 
@@ -1118,12 +1118,12 @@ service cloud.firestore {
                             <div class="flex items-start gap-3">
                                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600"><i class="fa-solid fa-database"></i></span>
                                 <div>
-                                    <h4 class="text-sm font-extrabold text-rose-700 dark:text-rose-400">Reset Firebase Cloud Database</h4>
+                                    <h4 class="text-sm font-extrabold text-rose-600 dark:text-rose-600">Reset Firebase Cloud Database</h4>
                                     <p class="text-[11px] text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">Permanently delete all business data stored in this signed-in account's Firestore workspace and clear this browser's local business-data backup. Your Firebase project configuration and sign-in account will remain unchanged.</p>
                                 </div>
                             </div>
                             <div class="rounded-xl bg-rose-500/5 border border-rose-500/20 p-3 text-[11px] text-gray-600 dark:text-gray-300">
-                                <strong class="text-rose-700 dark:text-rose-400">This cannot be undone.</strong>
+                                <strong class="text-rose-600 dark:text-rose-600">This cannot be undone.</strong>
                                 The reset includes client records, clients, expenses, inventory, stock movements, bookings, projects, classroom agenda, audit history, report journals and saved app preferences for this account. Export a backup first if you may need the existing data.
                             </div>
                             <button type="button" id="firebase-reset-button" onclick="resetFirebaseCloudDatabase()" class="px-4 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-extrabold"><i class="fa-solid fa-trash-can mr-1.5"></i> Reset Cloud Database & Start Fresh</button>
@@ -1447,7 +1447,7 @@ service cloud.firestore {
             const container = document.getElementById('toast-container');
             if(!container) return;
             const toast = document.createElement('div');
-            const bgClass = type === 'alert' ? 'bg-red-600 text-white' : type === 'success' ? 'bg-emerald-600 text-white' : 'bg-gray-800 text-white';
+            const bgClass = type === 'alert' ? 'bg-rose-600 text-white' : type === 'success' ? 'bg-emerald-600 text-white' : 'bg-gray-800 text-white';
             const icon = type === 'alert' ? 'fa-triangle-exclamation' : type === 'success' ? 'fa-circle-check' : 'fa-circle-info';
             
             toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl text-xs font-bold ${bgClass} transition-all duration-300 transform translate-y-2 opacity-0`;
@@ -1987,7 +1987,7 @@ service cloud.firestore {
             const barBorders = dataValues.map(val => {
                 if(val === 0) return 'transparent';
                 const ratio = val / maxVal;
-                if(ratio > 0.75) return '#dc2626';
+                if(ratio > 0.75) return '#e11d48';
                 if(ratio > 0.4) return '#d97706';
                 return '#16a34a';
             });
@@ -2275,7 +2275,7 @@ service cloud.firestore {
                     <td class="p-3 text-center">
                         <div class="flex items-center justify-center gap-2">
                             <button onclick="editBooking('${b.id}')" class="p-1.5 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button onclick="deleteBooking('${b.id}')" class="p-1.5 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg"><i class="fa-solid fa-trash-can"></i></button>
+                            <button onclick="deleteBooking('${b.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/30 rounded-lg"><i class="fa-solid fa-trash-can"></i></button>
                         </div>
                     </td>
                 `;
@@ -2490,7 +2490,7 @@ service cloud.firestore {
                 IT: 'bg-blue-500/10 text-blue-600 border border-blue-500/30 dark:text-blue-400',
                 LAND: 'bg-amber-500/10 text-amber-700 border border-amber-500/30 dark:text-amber-400',
                 PRODUCT: 'bg-purple-500/10 text-purple-600 border border-purple-500/30 dark:text-purple-400',
-                Other: 'bg-rose-500/10 text-rose-700 border border-rose-500/30 dark:text-rose-400'
+                Other: 'bg-rose-500/10 text-rose-600 border border-rose-500/30 dark:text-rose-600'
             };
             return colors[String(serviceType || 'Other')] || 'bg-slate-500/10 text-slate-700 border border-slate-500/30 dark:text-slate-300';
         }
@@ -2582,7 +2582,7 @@ service cloud.firestore {
                             <button onclick="viewRecord('${r.id}')" class="p-1.5 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 rounded-lg" title="View Full Details"><i class="fa-solid fa-eye"></i></button>
                             <button onclick="openClientLedger('${r.clientId || r.name}')" class="p-1.5 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/30 rounded-lg" title="Client Ledger"><i class="fa-solid fa-file-invoice-dollar"></i></button>
                             <button onclick="editRecord('${r.id}')" class="p-1.5 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button onclick="deleteRecord('${r.id}')" class="p-1.5 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                            <button onclick="deleteRecord('${r.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/30 rounded-lg" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
                         </div>
                     </td>
                 `;
@@ -3019,14 +3019,14 @@ service cloud.firestore {
             filtered.forEach(i=>{
                 const q=Number(i.qty||0), cost=Number(i.cost||0), reorder=Number(i.reorderLevel??5), stockUnits=inventoryStockUnits(i);
                 const status=stockUnits<=0?'Out of Stock':stockUnits<=reorder?'Low Stock':'In Stock';
-                const color=status==='Out of Stock'?'bg-red-500/10 text-red-600':status==='Low Stock'?'bg-red-500/10 text-red-600 border border-red-500/30':'bg-emerald-500/10 text-emerald-600';
+                const color=status==='Out of Stock'?'bg-rose-500/10 text-rose-600':status==='Low Stock'?'bg-rose-500/10 text-rose-600 border border-rose-500/30':'bg-emerald-500/10 text-emerald-600';
                 const tr=document.createElement('tr'); tr.className='hover:bg-gray-50 dark:hover:bg-gray-800/50';
                 tr.innerHTML=`<td class="p-3"><div class="font-bold">${inventoryEscape(i.name)}</div><div class="text-[10px] text-gray-500">${inventoryEscape(i.sku||'No SKU')}</div></td>
                     <td class="p-3"><div>${inventoryEscape(i.category||'—')}</div><div class="text-[10px] text-gray-500">${inventoryEscape(i.supplier||'')}</div></td>
                     <td class="p-3 text-center font-black">${inventoryEscape(inventoryOnHandLabel(i))}${Number(i.itemsPerUnit||1)>1?`<div class="text-[10px] font-normal text-gray-500">${stockUnits.toLocaleString()} individual items in total</div>`:''}</td>
                     <td class="p-3 text-right">${formatMoney(cost)}</td><td class="p-3 text-right font-bold">${formatMoney(q*cost)}</td>
                     <td class="p-3 text-center">${reorder}</td><td class="p-3 text-center"><span class="px-2 py-1 rounded-full text-[10px] font-bold ${color}">${status}</span></td>
-                    <td class="p-3"><div class="flex justify-center gap-4"><button title="Edit product" onclick="editInventory('${i.id}')" class="text-blue-600"><i class="fa-solid fa-pen-to-square"></i></button><button title="Remove product" onclick="deleteInventory('${i.id}')" class="text-red-600"><i class="fa-solid fa-trash-can"></i></button></div></td>`;
+                    <td class="p-3"><div class="flex justify-center gap-4"><button title="Edit product" onclick="editInventory('${i.id}')" class="text-blue-600"><i class="fa-solid fa-pen-to-square"></i></button><button title="Remove product" onclick="deleteInventory('${i.id}')" class="text-rose-600"><i class="fa-solid fa-trash-can"></i></button></div></td>`;
                 tbody.appendChild(tr);
             });
             const productSelect=document.getElementById('movement-product');
@@ -3142,7 +3142,7 @@ service cloud.firestore {
             const q=(document.getElementById('expense-search')?.value||'').toLowerCase().trim(); const cat=document.getElementById('expense-filter-category')?.value||'ALL';
             const filtered=expenses.filter(e=>(cat==='ALL'||(e.category||'Other')===cat||(cat==='Custom'&&e.category==='Other'))&&(!q||[e.title,e.category,e.customCategory,e.payee,e.reference,e.notes].join(' ').toLowerCase().includes(q)));
             if(!filtered.length){tbody.innerHTML=`<tr><td colspan="6" class="p-4 text-center text-gray-400">${expenses.length?'No expenses match your filters.':'No operational expenses recorded yet.'}</td></tr>`;return;}
-            tbody.innerHTML=filtered.map(e=>`<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50"><td class="p-3 text-gray-500 font-medium">${crmSafe(e.date||'')}</td><td class="p-3"><div class="font-bold text-gray-900 dark:text-white">${crmSafe(e.title)}</div><div class="text-[10px] text-gray-400">${crmSafe(e.category==='Custom'?(e.customCategory||'Custom'):(e.category||'Other'))} ${e.notes?'· '+crmSafe(e.notes):''}</div></td><td class="p-3"><div class="font-semibold">${crmSafe(e.payee||'—')}</div><div class="text-[10px] text-gray-400">${crmSafe(e.method||'Cash')}</div></td><td class="p-3 text-gray-500">${crmSafe(e.reference||'—')}</td><td class="p-3 text-right font-black text-rose-500">${formatMoney(e.amount)}</td><td class="p-3 text-center"><div class="flex items-center justify-center gap-2"><button onclick="editExpense('${e.id}')" class="text-blue-600 p-1" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteExpense('${e.id}')" class="text-rose-600 p-1" title="Delete"><i class="fa-solid fa-trash-can"></i></button></div></td></tr>`).join('');
+            tbody.innerHTML=filtered.map(e=>`<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50"><td class="p-3 text-gray-500 font-medium">${crmSafe(e.date||'')}</td><td class="p-3"><div class="font-bold text-gray-900 dark:text-white">${crmSafe(e.title)}</div><div class="text-[10px] text-gray-400">${crmSafe(e.category==='Custom'?(e.customCategory||'Custom'):(e.category||'Other'))} ${e.notes?'· '+crmSafe(e.notes):''}</div></td><td class="p-3"><div class="font-semibold">${crmSafe(e.payee||'—')}</div><div class="text-[10px] text-gray-400">${crmSafe(e.method||'Cash')}</div></td><td class="p-3 text-gray-500">${crmSafe(e.reference||'—')}</td><td class="p-3 text-right font-black text-rose-600">${formatMoney(e.amount)}</td><td class="p-3 text-center"><div class="flex items-center justify-center gap-2"><button onclick="editExpense('${e.id}')" class="text-blue-600 p-1" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteExpense('${e.id}')" class="text-rose-600 p-1" title="Delete"><i class="fa-solid fa-trash-can"></i></button></div></td></tr>`).join('');
         }
         function rowsToCSV(rows){return rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');}
         function downloadCSV(filename,csv){const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);}
@@ -3219,7 +3219,7 @@ service cloud.firestore {
             else {
                 const topService=Object.entries(services).sort((a,b)=>b[1].revenue-a[1].revenue)[0];
                 if(topService) insightItems.push(['fa-ranking-star',`${topService[0]} leads recorded service revenue at ${formatMoney(topService[1].revenue)} (${revenue?(topService[1].revenue/revenue*100).toFixed(1):0}% of total).`,'text-emerald-500']);
-                insightItems.push([net>=0?'fa-arrow-trend-up':'fa-triangle-exclamation',net>=0?`Revenue exceeds recorded expenses by ${formatMoney(net)} in this period.`:`Recorded expenses exceed revenue by ${formatMoney(Math.abs(net))} in this period.`,net>=0?'text-emerald-500':'text-rose-500']);
+                insightItems.push([net>=0?'fa-arrow-trend-up':'fa-triangle-exclamation',net>=0?`Revenue exceeds recorded expenses by ${formatMoney(net)} in this period.`:`Recorded expenses exceed revenue by ${formatMoney(Math.abs(net))} in this period.`,net>=0?'text-emerald-500':'text-rose-600']);
                 if(customerEntries.length) insightItems.push(['fa-users',`${customerEntries.filter(([,v])=>v.count>1).length} of ${customerEntries.length} customers have more than one recorded transaction.`,'text-violet-500']);
                 if(methodEntries.length) insightItems.push(['fa-credit-card',`${methodEntries[0][0]} is the leading recorded payment method by value (${formatMoney(methodEntries[0][1])}).`,'text-blue-500']);
             }
@@ -3230,7 +3230,7 @@ service cloud.firestore {
             if(revenue>0 && margin<0) alerts.push(['fa-arrow-trend-down','rose','Recorded expenses are higher than revenue for the selected period.']);
             if(period==='custom' && !validCustom) alerts.push(['fa-calendar-xmark','rose','Select a valid start date and end date to view this range.']);
             if(!alerts.length) alerts.push(['fa-circle-check','emerald','No operational alerts detected from the currently recorded data.']);
-            const alertEl=document.getElementById('bi-alerts-list'); if(alertEl){alertEl.innerHTML=''; alerts.forEach(([ico,color,msg])=>{const row=document.createElement('div');row.className='flex items-start gap-2 p-2 rounded-lg bg-gray-50 dark:bg-gray-800/70';const icon=document.createElement('i');icon.className=`fa-solid ${ico} ${color==='amber'?'text-amber-500':color==='blue'?'text-blue-500':color==='rose'?'text-rose-500':'text-emerald-500'} mt-0.5`;const text=document.createElement('p');text.className='text-xs text-gray-700 dark:text-gray-300';text.textContent=msg;row.append(icon,text);alertEl.appendChild(row);});}
+            const alertEl=document.getElementById('bi-alerts-list'); if(alertEl){alertEl.innerHTML=''; alerts.forEach(([ico,color,msg])=>{const row=document.createElement('div');row.className='flex items-start gap-2 p-2 rounded-lg bg-gray-50 dark:bg-gray-800/70';const icon=document.createElement('i');icon.className=`fa-solid ${ico} ${color==='amber'?'text-amber-500':color==='blue'?'text-blue-500':color==='rose'?'text-rose-600':'text-emerald-500'} mt-0.5`;const text=document.createElement('p');text.className='text-xs text-gray-700 dark:text-gray-300';text.textContent=msg;row.append(icon,text);alertEl.appendChild(row);});}
             const rangeNote=document.getElementById('bi-range-note'); if(rangeNote && period==='custom' && validCustom) rangeNote.textContent=`Showing ${records.length} transactions and ${expenses.length} expenses.`;
         }
 
@@ -3810,7 +3810,7 @@ service cloud.firestore {
             filtered.forEach(l => {
                 let catBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-500/10 text-blue-600">Info</span>';
                 if(l.action.toLowerCase().includes('deleted')) {
-                    catBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-red-500/10 text-red-600">Security / Delete</span>';
+                    catBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-500/10 text-rose-600">Security / Delete</span>';
                 } else if(l.action.toLowerCase().includes('created') || l.action.toLowerCase().includes('added')) {
                     catBadge = '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/10 text-emerald-600">Creation</span>';
                 }
@@ -3904,7 +3904,7 @@ service cloud.firestore {
             const account = document.getElementById('firebase-account-status');
             if(status) status.innerHTML = connected
                 ? '<i class="fa-solid fa-cloud text-emerald-500"></i> Cloud • Synced'
-                : error ? '<i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Cloud error'
+                : error ? '<i class="fa-solid fa-triangle-exclamation text-rose-600"></i> Cloud error'
                 : '<i class="fa-solid fa-hard-drive text-amber-500"></i> Local backup';
             if(badge) {
                 badge.textContent = connected ? 'Cloud connected' : error ? 'Connection issue' : 'Not connected';
