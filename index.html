@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MD IKORANABUHANGA</title>
+    <title>MD Ikoranabuhanga</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -422,11 +422,11 @@
                                 <thead>
                                     <tr class="bg-gray-50 dark:bg-gray-800/60 text-gray-500 font-semibold text-xs uppercase border-b border-gray-200 dark:border-gray-800">
                                         <th class="py-3.5 px-4">Client ID</th>
-                                        <th class="py-3.5 px-4">Date & Time</th>
+                                        <th class="py-3.5 px-4 min-w-[165px] w-[175px]">Date & Time</th>
                                         <th class="py-3.5 px-4">Client Name</th>
                                         <th class="py-3.5 px-4">Contact</th>
                                         <th class="py-3.5 px-4">Service Type</th>
-                                        <th class="py-3.5 px-4">Description</th>
+                                        <th class="py-3.5 px-4 min-w-[240px]">Description</th>
                                         <th class="py-3.5 px-4">Amount</th>
                                         <th class="py-3.5 px-4">Method</th>
                                         <th class="py-3.5 px-4 text-center">Actions / View</th>
@@ -2175,7 +2175,8 @@ service cloud.firestore {
                 Object.assign(existing, {name, phone, type, item, date, status, amount, notes, productId, quantity, paymentMethod});
                 savedBooking = existing;
             } else {
-                const id = generateUniqueReference('BK-', state.bookings || []);
+                const bookingPrefix = type === 'Service Booking' ? 'SB' : 'PO';
+                const id = generateUniqueReference(bookingPrefix, state.bookings || []);
                 savedBooking = { id, name, phone, type, item, date, status, amount, notes, productId, quantity, paymentMethod, created: new Date().toLocaleDateString() };
                 state.bookings.unshift(savedBooking);
             }
@@ -2569,11 +2570,11 @@ service cloud.firestore {
                 tr.className = 'hover:bg-gray-50 dark:hover:bg-gray-800/50 transition';
                 tr.innerHTML = `
                     <td class="py-3 px-4 font-mono text-sm font-extrabold tracking-wide text-emerald-600 dark:text-emerald-400 whitespace-nowrap">${r.clientId || r.id}</td>
-                    <td class="py-3 px-4 text-xs">${r.date}<div class="text-[10px] text-gray-400">${r.time}</div></td>
+                    <td class="py-3 px-4 text-xs min-w-[165px] w-[175px] whitespace-nowrap">${r.date}<div class="text-[10px] text-gray-400">${r.time}</div></td>
                     <td class="py-3 px-4 font-bold text-gray-900 dark:text-white">${crmSafe(getRecordClientName(r))}</td>
                     <td class="py-3 px-4 text-xs font-mono">${crmSafe(getRecordClientPhone(r))}</td>
                     <td class="py-3 px-4"><span class="px-2 py-0.5 text-[10px] font-bold rounded-full ${getServiceTypeBadgeClass(r.serviceType)}">${displayServiceType(r.serviceType)}</span></td>
-                    <td class="py-3 px-4 text-xs max-w-xs truncate">${formatRecordDescription(r.serviceType, r.service)}</td>
+                    <td class="py-3 px-4 text-xs min-w-[240px] whitespace-normal break-words">${formatRecordDescription(r.serviceType, r.service)}</td>
                     <td class="py-3 px-4 font-bold text-emerald-600 dark:text-emerald-400">${formatMoney(r.amount)}</td>
                     <td class="py-3 px-4"><span class="inline-flex px-2 py-1 rounded-full text-[10px] font-bold ${getPaymentMethodBadgeClass(r.method)}">${normalizePaymentMethod(r.method)}</span></td>
                     <td class="py-3 px-4 text-center">
@@ -2639,14 +2640,30 @@ service cloud.firestore {
         function crmSafe(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
         function getCRMClients() {
             return (state.clients || []).map(client => {
-                const visits = (state.records || []).filter(r => r.clientId === client.id);
-                const spend = visits.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-                const services = [...new Set(visits.map(r => r.serviceType || r.service).filter(Boolean))];
-                const lastVisit = visits.reduce((latest, r) => r.date && (!latest || r.date > latest) ? r.date : latest, '');
+                // A visit is one client session at a specific date and time.
+                // Multiple service/product records saved for the same client at
+                // the same date + time count as ONE visit, while every record
+                // still contributes to lifetime spend and service preferences.
+                const records = (state.records || []).filter(r => r.clientId === client.id);
+                const spend = records.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+                const services = [...new Set(records.map(r => r.serviceType || r.service).filter(Boolean))];
+                const visitKeys = new Set(records.map((r, index) => {
+                    const date = String(r.date || '').trim();
+                    const time = String(r.time || '').trim();
+                    if (date && time) return `${date}|${time}`;
+                    // Older/imported records without a complete date/time remain
+                    // individually countable rather than being grouped together.
+                    return `record:${r.id || r.visitReference || r.createdAt || index}`;
+                }));
+                const lastVisit = records.reduce((latest, r) => {
+                    const value = [r.date, r.time].filter(Boolean).join(' ');
+                    return value && (!latest || value > latest) ? value : latest;
+                }, '');
+                const visitCount = visitKeys.size;
                 return {
                     id: client.id, name: client.name || 'Unnamed client', phone: client.phone || '',
-                    visits: visits.length, spend, lastVisit, services,
-                    tier: (spend >= 50000 || visits.length >= 5) ? 'VIP Platinum' : (spend >= 20000 || visits.length >= 3) ? 'Gold Member' : 'Standard'
+                    visits: visitCount, spend, lastVisit, services,
+                    tier: (spend >= 50000 || visitCount >= 5) ? 'VIP Platinum' : (spend >= 20000 || visitCount >= 3) ? 'Gold Member' : 'Standard'
                 };
             }).filter(client => client.visits > 0).sort((a,b) => b.spend-a.spend || a.name.localeCompare(b.name));
         }
@@ -3009,7 +3026,7 @@ service cloud.firestore {
                     <td class="p-3 text-center font-black">${inventoryEscape(inventoryOnHandLabel(i))}${Number(i.itemsPerUnit||1)>1?`<div class="text-[10px] font-normal text-gray-500">${stockUnits.toLocaleString()} individual items in total</div>`:''}</td>
                     <td class="p-3 text-right">${formatMoney(cost)}</td><td class="p-3 text-right font-bold">${formatMoney(q*cost)}</td>
                     <td class="p-3 text-center">${reorder}</td><td class="p-3 text-center"><span class="px-2 py-1 rounded-full text-[10px] font-bold ${color}">${status}</span></td>
-                    <td class="p-3"><div class="flex justify-center gap-2"><button title="Edit product" onclick="editInventory('${i.id}')" class="text-blue-600"><i class="fa-solid fa-pen-to-square"></i></button><button title="Remove product" onclick="deleteInventory('${i.id}')" class="text-red-600"><i class="fa-solid fa-trash-can"></i></button></div></td>`;
+                    <td class="p-3"><div class="flex justify-center gap-4"><button title="Edit product" onclick="editInventory('${i.id}')" class="text-blue-600"><i class="fa-solid fa-pen-to-square"></i></button><button title="Remove product" onclick="deleteInventory('${i.id}')" class="text-red-600"><i class="fa-solid fa-trash-can"></i></button></div></td>`;
                 tbody.appendChild(tr);
             });
             const productSelect=document.getElementById('movement-product');
@@ -3246,7 +3263,8 @@ service cloud.firestore {
             if(search) search.value='';
             const results=document.getElementById('client-identity-results');
             if(results) results.classList.add('hidden');
-            if(search) search.focus();
+            // Keep the results list collapsed after clearing; focusing the input
+            // would trigger its onfocus search handler and reopen the list.
         }
         function formatDateTime24(value) {
             if(!value) return '';
