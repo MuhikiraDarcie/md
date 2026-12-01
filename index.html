@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MD Ikoranabuhanga</title>
+    <title>MD Web App</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -225,9 +225,9 @@
                     <i class="fa-solid fa-users-viewfinder w-5 text-center text-lg"></i>
                     <span>CRM & Client Loyalty</span>
                 </button>
-                <button onclick="switchTab('inventory')" id="nav-inventory" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all">
-                    <i class="fa-solid fa-boxes-stacked w-5 text-center text-lg"></i>
-                    <span>Stock & Inventory</span>
+                <button onclick="switchTab('savings')" id="nav-savings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all">
+                    <i class="fa-solid fa-piggy-bank w-5 text-center text-lg"></i>
+                    <span>Saving Management</span>
                 </button>
                 <button onclick="switchTab('expenses')" id="nav-expenses" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all">
                     <i class="fa-solid fa-receipt w-5 text-center text-lg"></i>
@@ -382,10 +382,8 @@
                             </div>
                             <div class="md:col-span-3">
                                 <select id="filter-service-type" onchange="renderRecordsTable()" class="w-full py-2.5 px-3 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-sm font-medium">
-                                    <option value="ALL">All Service Types</option>
-                                    <option value="IREMBO">IREMBO Only</option>
-                                    <option value="IT">IT Only</option>
-                                    <option value="LAND">Land Only</option><option value="PRODUCT">PRODUCT Only</option><option value="Other">Other</option>
+                                    <option value="ALL">All Services</option>
+                                    <option value="Service">Service</option>
                                 </select>
                             </div>
                             <div class="md:col-span-2">
@@ -425,7 +423,7 @@
                                         <th class="py-3.5 px-4 min-w-[165px] w-[175px]">Date & Time</th>
                                         <th class="py-3.5 px-4">Client Name</th>
                                         <th class="py-3.5 px-4">Contact</th>
-                                        <th class="py-3.5 px-4">Service Type</th>
+                                        <th class="py-3.5 px-4">Service</th>
                                         <th class="py-3.5 px-4 min-w-[240px]">Description</th>
                                         <th class="py-3.5 px-4">Amount</th>
                                         <th class="py-3.5 px-4">Method</th>
@@ -443,7 +441,7 @@
                     <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm space-y-6">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-gray-200 dark:border-gray-800">
                             <div>
-                                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Customer Booking & Product Orders</h3>
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Service Booking Management</h3>
                                 <p class="text-xs text-gray-500">Manage incoming service appointments and product reservations.</p>
                             </div>
                             <button onclick="openBookingModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition">
@@ -468,9 +466,9 @@
                             </div>
                             <div>
                                 <select id="booking-filter-type" onchange="renderBookingTable()" class="w-full py-2 px-3 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-xs font-medium">
-                                    <option value="ALL">All Types (Service vs Product)</option>
+                                    <option value="ALL">All Booking Types</option>
                                     <option value="Service Booking">Service Booking</option>
-                                    <option value="Product Order">Product Order</option>
+                                    
                                 </select>
                             </div>
                         </div>
@@ -556,22 +554,10 @@
                                     <input type="tel" id="entry-phone" required placeholder="+250 788 000 000" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold uppercase text-gray-700 dark:text-gray-300 mb-2">Service Type *</label>
+                                    <label class="block text-xs font-bold uppercase text-gray-700 dark:text-gray-300 mb-2">Service *</label>
                                     <select id="entry-service-type" required onchange="toggleEntryProductSaleControls()" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-sm font-bold text-emerald-600">
-                                        <option value="IREMBO">IREMBO</option>
-                                        <option value="IT">IT</option>
-                                        <option value="LAND">Land</option>
-                                        <option value="PRODUCT">PRODUCT</option>
-                                        <option value="Other">Other</option>
+                                        <option value="Service">Service</option>
                                     </select>
-                                </div>
-                                <div id="entry-product-sale-controls" class="hidden sm:col-span-2 rounded-xl border border-blue-500/30 bg-blue-500/5 p-4 space-y-3">
-                                    <div class="flex items-center gap-2"><i class="fa-solid fa-boxes-stacked text-blue-600"></i><h4 class="text-xs font-extrabold text-gray-900 dark:text-white">Inventory-linked product sale</h4></div>
-                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                        <div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-gray-500 mb-1.5">Inventory product *</label><select id="entry-product-id" onchange="handleEntryProductSelect()" class="w-full px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"><option value="">Select product from inventory</option></select></div>
-                                        <div><label class="block text-[10px] font-bold uppercase text-gray-500 mb-1.5">Quantity to sell *</label><input type="number" id="entry-product-quantity" min="0.01" step="any" value="1" oninput="handleEntryProductSelect()" class="w-full px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"></div>
-                                    </div>
-                                    <p id="entry-product-stock-hint" class="text-[10px] text-gray-500">Select a product to view its available stock and selling price. Stock is deducted when the sale is saved.</p>
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold uppercase text-gray-700 dark:text-gray-300 mb-2">Service Description / Details *</label>
@@ -646,57 +632,29 @@
                     </div>
                 </section>
 
-                <!-- TAB 5: STOCK & INVENTORY MANAGEMENT -->
-                <section id="tab-inventory" class="tab-content hidden space-y-6 max-w-6xl mx-auto">
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-800"><p class="text-[11px] uppercase font-bold text-gray-500">Products</p><p id="inv-kpi-products" class="text-2xl font-black mt-1">0</p></div>
-                        <div class="bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-800"><p class="text-[11px] uppercase font-bold text-gray-500">Units on hand</p><p id="inv-kpi-units" class="text-2xl font-black mt-1 text-blue-600">0</p></div>
-                        <div class="bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-800"><p class="text-[11px] uppercase font-bold text-gray-500">Stock cost value</p><p id="inv-kpi-value" class="text-xl font-black mt-1 text-emerald-600">0 RWF</p></div>
-                        <div class="bg-white dark:bg-gray-900 p-4 rounded-2xl border border-gray-200 dark:border-gray-800"><p class="text-[11px] uppercase font-bold text-gray-500">Reorder alerts</p><p id="inv-kpi-low" class="text-2xl font-black mt-1 text-rose-600">0</p></div>
+                <!-- TAB 5: SAVING MANAGEMENT -->
+                <section id="tab-savings" class="tab-content hidden space-y-6 max-w-6xl mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm"><p class="text-xs font-semibold uppercase tracking-wide text-gray-500">Current Savings</p><p id="saving-kpi-balance" class="text-2xl font-black text-emerald-600 mt-2">0 RWF</p><p class="text-[11px] text-gray-400 mt-1">Deposits less withdrawals</p></div>
+                        <div class="bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm"><p class="text-xs font-semibold uppercase tracking-wide text-gray-500">Total Deposits</p><p id="saving-kpi-deposits" class="text-2xl font-black text-blue-600 mt-2">0 RWF</p></div>
+                        <div class="bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm"><p class="text-xs font-semibold uppercase tracking-wide text-gray-500">Total Withdrawals</p><p id="saving-kpi-withdrawals" class="text-2xl font-black text-rose-600 mt-2">0 RWF</p></div>
+                        <div class="bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm"><p class="text-xs font-semibold uppercase tracking-wide text-gray-500">Transactions</p><p id="saving-kpi-count" class="text-2xl font-black mt-2">0</p></div>
                     </div>
                     <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm space-y-5">
-                        <div class="flex flex-col sm:flex-row justify-between gap-3 pb-4 border-b border-gray-200 dark:border-gray-800">
-                            <div><h3 class="text-lg font-bold">Inventory & Stock Management</h3><p class="text-xs text-gray-500">Product catalogue, stock receipts, issues, reorder levels, valuation and movement history.</p></div>
-                            <div id="low-stock-alert-banner" class="hidden px-3 py-2 bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 rounded-xl text-xs font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i><span id="low-stock-count-badge">0 items require attention</span></div>
-                        </div>
-                        <form id="inventory-form" onsubmit="handleInventorySubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
-                            <input type="hidden" id="editing-inv-id">
-                            <input id="inv-item-name" required placeholder="Product name *" oninput="autoGenerateInventorySku()" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <input id="inv-item-sku" placeholder="Auto SKU / product code" oninput="this.dataset.autoGenerated='false'" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <input id="inv-item-category" placeholder="Category" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <input id="inv-item-supplier" placeholder="Supplier" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <select id="inv-item-type" required onchange="autoGenerateInventorySku()" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"><option value="Piece(s)">Piece(s)</option><option value="Package(s)">Package(s)</option><option value="Box(es)">Box(es)</option><option value="Kg">Kg</option><option value="Litre(s)">Litre(s)</option><option value="Other">Other</option></select>
-                            <div class="space-y-1"><label for="inv-item-qty" class="block text-[10px] font-bold uppercase text-gray-500">Full stock units *</label><input type="number" id="inv-item-qty" placeholder="Full packages / boxes" min="0" step="1" required oninput="autoGenerateInventorySku()" class="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"></div>
-                            <div id="inv-item-loose-qty-wrap" class="space-y-1 hidden"><label for="inv-item-loose-qty" class="block text-[10px] font-bold uppercase text-gray-500">Loose individual items</label><input type="number" id="inv-item-loose-qty" placeholder="Loose pieces (e.g. 20)" min="0" step="1" value="0" oninput="autoGenerateInventorySku()" class="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"><p class="text-[9px] text-gray-500">Pieces outside full packages / boxes.</p></div>
-                            <input type="number" id="inv-item-cost" placeholder="Unit cost per stock unit (RWF)" title="Purchase cost for one stock unit, such as one box or package." min="0" step="any" oninput="updateInventoryPerItemPrices()" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <input type="number" id="inv-item-price" placeholder="Selling price per stock unit (RWF)" title="Selling price for one stock unit, such as one box or package." min="0" step="any" oninput="updateInventoryPerItemPrices()" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <input type="number" id="inv-item-cost-per-item" placeholder="Cost per item (auto-calculated)" title="Automatically calculated: Unit Cost ÷ sellable units per stock unit." readonly tabindex="-1" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-600 dark:text-gray-300 cursor-not-allowed">
-                            <input type="number" id="inv-item-price-per-item" placeholder="Selling price per item (RWF)" title="Enter a custom selling price for one individual sellable item. The stock-unit selling price will update automatically." min="0" step="any" oninput="updateInventoryStockUnitPriceFromItem()" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <input type="number" id="inv-item-reorder" placeholder="Reorder alert (individual items)" min="0" step="any" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <input type="number" id="inv-item-pack-size" placeholder="Sellable units per stock unit (default 1)" title="For packages or boxes, enter the number of individual items inside one stock unit (for example, 12). For Piece(s), Kg and Litre(s), normally leave this as 1." min="1" step="1" value="1" oninput="handleInventoryPackSizeChange()" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <input id="inv-item-location" placeholder="Storage location" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <div class="sm:col-span-2 lg:col-span-3 flex gap-2"><button type="submit" id="inv-submit-btn" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold">Save Product</button><button type="button" id="inv-cancel-btn" onclick="resetInventoryForm()" class="hidden px-4 py-2 bg-gray-300 dark:bg-gray-700 rounded-lg text-xs font-bold">Cancel</button></div>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-gray-200 dark:border-gray-800"><div><h3 class="text-lg font-bold text-gray-900 dark:text-white">Savings Account</h3><p class="text-xs text-gray-500">Track money set aside, deposits, withdrawals and the running balance</p></div><span class="text-[10px] font-bold rounded-full px-3 py-1 bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">Financial tracking</span></div>
+                        <form id="saving-form" onsubmit="handleSavingSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
+                            <input type="hidden" id="saving-edit-id">
+                            <div class="lg:col-span-2"><label class="block text-[10px] font-bold uppercase text-gray-500 mb-1.5">Transaction Type *</label><select id="saving-type" required class="w-full px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"><option value="Deposit">Deposit</option><option value="Withdrawal">Withdrawal</option></select></div>
+                            <div class="lg:col-span-2"><label class="block text-[10px] font-bold uppercase text-gray-500 mb-1.5">Amount (RWF) *</label><input id="saving-amount" type="number" min="1" step="any" required placeholder="Enter amount" class="w-full px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"></div>
+                            <div class="lg:col-span-2"><label class="block text-[10px] font-bold uppercase text-gray-500 mb-1.5">Date *</label><input id="saving-date" type="date" required class="w-full px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"></div>
+                            <div class="lg:col-span-3"><label class="block text-[10px] font-bold uppercase text-gray-500 mb-1.5">Purpose / Description *</label><input id="saving-description" required placeholder="e.g. Monthly business savings" class="w-full px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"></div>
+                            <div class="lg:col-span-2"><label class="block text-[10px] font-bold uppercase text-gray-500 mb-1.5">Payment Method</label><select id="saving-method" class="w-full px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"><option>Cash</option><option>Momo</option><option>Bank</option></select></div>
+                            <div class="lg:col-span-1 flex items-end"><button id="saving-submit-btn" type="submit" class="w-full px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold"><i class="fa-solid fa-plus mr-1"></i> Save</button></div>
+                            <div class="lg:col-span-6"><label class="block text-[10px] font-bold uppercase text-gray-500 mb-1.5">Notes (Optional)</label><input id="saving-notes" placeholder="Additional details..." class="w-full px-3 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"></div>
+                            <div id="saving-cancel-wrap" class="hidden lg:col-span-6"><button type="button" onclick="resetSavingForm()" class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-xs font-bold">Cancel editing</button></div>
                         </form>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <input id="inv-search" oninput="renderInventoryTable()" placeholder="Search product, SKU, category, supplier..." class="px-3 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-xs">
-                            <select id="inv-filter-status" onchange="renderInventoryTable()" class="px-3 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-xs"><option value="ALL">All stock statuses</option><option value="In Stock">In stock</option><option value="Low Stock">Low stock</option><option value="Out of Stock">Out of stock</option></select>
-                            <div class="flex gap-2"><button onclick="exportInventoryCSV()" class="flex-1 px-3 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-xl text-xs font-bold"><i class="fa-solid fa-file-csv mr-1"></i>Export CSV</button><button onclick="document.getElementById('inventory-movement-panel').scrollIntoView({behavior:'smooth'})" class="flex-1 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">Stock movement</button></div>
-                        </div>
-                        <div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse min-w-[900px]"><thead><tr class="bg-gray-100 dark:bg-gray-800 text-gray-500 uppercase"><th class="p-3">Product / SKU</th><th class="p-3">Category / Supplier</th><th class="p-3 text-center">On hand</th><th class="p-3 text-right">Unit cost</th><th class="p-3 text-right">Stock value</th><th class="p-3 text-center">Reorder at</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Actions</th></tr></thead><tbody id="inventory-table-body" class="divide-y divide-gray-100 dark:divide-gray-800"></tbody></table></div>
-                    </div>
-                    <div id="inventory-movement-panel" class="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm space-y-4">
-                        <div><h3 class="font-bold">Record Stock Movement</h3><p class="text-xs text-gray-500">Record purchases, sales/issues, returns, or corrections. Each movement updates stock and is kept in the movement history.</p></div>
-                        <form onsubmit="recordStockMovement(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl">
-                            <select id="movement-product" required class="lg:col-span-2 px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"><option value="">Select product</option></select>
-                            <select id="movement-type" required class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"><option value="Purchase">Purchase / Stock in</option><option value="Sale">Sale / Stock out</option><option value="Return">Customer return</option><option value="Adjustment">Stock correction</option></select>
-                            <input type="number" id="movement-qty" min="0.01" step="any" required placeholder="Quantity" class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <input type="date" id="movement-date" required class="px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <button type="submit" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold">Post movement</button>
-                            <input type="number" id="movement-unit-cost" min="0" step="any" placeholder="Purchase unit cost (RWF)" class="sm:col-span-2 px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs">
-                            <label class="sm:col-span-2 space-y-1"><span class="block text-[10px] font-bold uppercase text-gray-500">Reference</span><input id="movement-reference" placeholder="Auto-generated (e.g. PMKQXZRT)" title="Automatically generated stock movement reference." readonly aria-readonly="true" class="w-full px-3 py-2 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg text-xs font-mono text-gray-600 dark:text-gray-300 cursor-not-allowed"></label>
-                            <label class="sm:col-span-2 space-y-1"><span class="block text-[10px] font-bold uppercase text-gray-500">Notes</span><input id="movement-note" placeholder="Add a short note about this stock movement (optional)" class="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-xs"></label>
-                        </form>
-                        <div class="overflow-x-auto"><table class="w-full text-left text-xs min-w-[700px]"><thead><tr class="bg-gray-100 dark:bg-gray-800 text-gray-500 uppercase"><th class="p-3">Date</th><th class="p-3">Product</th><th class="p-3">Movement</th><th class="p-3 text-right">Quantity</th><th class="p-3">Reference / Notes</th><th class="p-3">Recorded at</th></tr></thead><tbody id="inventory-movements-body" class="divide-y divide-gray-100 dark:divide-gray-800"></tbody></table></div>
+                        <div class="flex flex-col sm:flex-row gap-3"><input id="saving-search" oninput="renderSavingTable()" placeholder="Search purpose, reference or method..." class="flex-1 px-3 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-xs"><select id="saving-filter" onchange="renderSavingTable()" class="px-3 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-xs"><option value="ALL">All transactions</option><option value="Deposit">Deposits</option><option value="Withdrawal">Withdrawals</option></select></div>
+                        <div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse min-w-[760px]"><thead><tr class="bg-gray-100 dark:bg-gray-800 text-gray-500 uppercase"><th class="p-3">Date</th><th class="p-3">Reference</th><th class="p-3">Type</th><th class="p-3">Description</th><th class="p-3">Method</th><th class="p-3 text-right">Amount</th><th class="p-3 text-right">Running Balance</th><th class="p-3 text-center">Actions</th></tr></thead><tbody id="saving-table-body" class="divide-y divide-gray-100 dark:divide-gray-800"></tbody></table></div>
                     </div>
                 </section>
 
@@ -836,77 +794,24 @@
                                 </div>
                             </div>
 
-                            <!-- TWO COLUMN REPORT SECTION FOR IREMBO VS IT -->
-                            <div class="space-y-3">
-                                <h4 class="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-2">
-                                    <i class="fa-solid fa-columns text-emerald-600"></i> Client Records by Service Type (IREMBO - IT - Land)
-                                </h4>
-                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                    <!-- Column 1: IREMBO -->
-                                    <div class="border border-emerald-200 rounded-xl p-4 bg-emerald-50/20 space-y-3">
-                                        <div class="flex justify-between items-center border-b border-emerald-200 pb-2">
-                                            <h5 class="font-black text-xs text-emerald-800 uppercase tracking-wide"><i class="fa-solid fa-file-shield mr-1"></i> IREMBO</h5>
-                                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full" id="pdf-irembo-total">0 RWF</span>
-                                        </div>
-                                        <div class="overflow-x-auto">
-                                            <table class="w-full text-left border-collapse text-[11px]">
-                                                <thead>
-                                                    <tr class="text-gray-500 uppercase text-[9px] border-b border-gray-200">
-                                                        <th class="py-1.5 px-2">Client Name</th>
-                                                        <th class="py-1.5 px-2">Service</th>
-                                                        <th class="py-1.5 px-2 text-right">Amount</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="pdf-irembo-tbody" class="divide-y divide-gray-100 text-gray-800"></tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-
-                                    <!-- Column 2: IT -->
-                                    <div class="border border-blue-200 rounded-xl p-4 bg-blue-50/20 space-y-3">
-                                        <div class="flex justify-between items-center border-b border-blue-200 pb-2">
-                                            <h5 class="font-black text-xs text-blue-800 uppercase tracking-wide"><i class="fa-solid fa-laptop-code mr-1"></i> IT</h5>
-                                            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full" id="pdf-it-total">0 RWF</span>
-                                        </div>
-                                        <div class="overflow-x-auto">
-                                            <table class="w-full text-left border-collapse text-[11px]">
-                                                <thead>
-                                                    <tr class="text-gray-500 uppercase text-[9px] border-b border-gray-200">
-                                                        <th class="py-1.5 px-2">Client Name</th>
-                                                        <th class="py-1.5 px-2">Service</th>
-                                                        <th class="py-1.5 px-2 text-right">Amount</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="pdf-it-tbody" class="divide-y divide-gray-100 text-gray-800"></tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <!-- Column 3: Land -->
-                                    <div class="border border-amber-200 rounded-xl p-4 bg-amber-50/20 space-y-3">
-                                        <div class="flex justify-between items-center border-b border-amber-200 pb-2">
-                                            <h5 class="font-black text-xs text-amber-800 uppercase tracking-wide"><i class="fa-solid fa-map-location-dot mr-1"></i> Land</h5>
-                                            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full" id="pdf-land-total">0 RWF</span>
-                                        </div>
-                                        <div class="overflow-x-auto">
-                                            <table class="w-full text-left border-collapse text-[11px]">
-                                                <thead><tr class="text-gray-500 uppercase text-[9px] border-b border-gray-200">
-                                                    <th class="py-1.5 px-2">Client Name</th><th class="py-1.5 px-2">Service</th><th class="py-1.5 px-2 text-right">Amount</th>
-                                                </tr></thead>
-                                                <tbody id="pdf-land-tbody" class="divide-y divide-gray-100 text-gray-800"></tbody>
-                                            </table>
-                                        </div>
-                                    </div>
+                            <!-- CONSOLIDATED SERVICE LEDGER -->
+                            <section class="space-y-3 pt-2">
+                                <div class="flex justify-between items-center gap-3">
+                                    <h4 class="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-2">
+                                        <i class="fa-solid fa-briefcase text-emerald-600"></i> Service Records
+                                    </h4>
+                                    <span id="pdf-services-total" class="text-xs font-black text-emerald-700">0 RWF</span>
                                 </div>
-                                <div id="pdf-other-services-section" class="border border-gray-200 rounded-xl p-4 bg-gray-50/70 space-y-3">
-                                    <div class="flex items-center justify-between gap-2 border-b border-gray-200 pb-2"><h5 id="pdf-other-services-heading" class="font-black text-xs text-gray-800 uppercase tracking-wide"><i class="fa-solid fa-layer-group mr-1"></i> Additional service categories</h5><span id="pdf-other-services-total" class="text-xs font-bold text-gray-700 bg-white border border-gray-200 px-2 py-0.5 rounded-full">0 RWF</span></div>
-                                    <div id="pdf-other-services-content" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                                <div class="border border-emerald-200 rounded-xl p-4 bg-emerald-50/20 overflow-x-auto">
+                                    <table class="w-full text-left border-collapse text-[11px]">
+                                        <thead><tr class="text-gray-500 uppercase text-[9px] border-b border-emerald-200">
+                                            <th class="py-1.5 px-2">Date</th><th class="py-1.5 px-2">Client Name</th><th class="py-1.5 px-2">Service</th><th class="py-1.5 px-2">Description</th><th class="py-1.5 px-2 text-right">Amount</th>
+                                        </tr></thead>
+                                        <tbody id="pdf-services-tbody" class="divide-y divide-gray-100 text-gray-800"></tbody>
+                                    </table>
                                 </div>
-                            </div>
+                            </section>
 
-                            <div class="space-y-3 pt-2 border-t border-blue-100">
-                                <div class="flex justify-between items-center"><h4 class="text-xs font-bold text-blue-700 uppercase tracking-wider">PRODUCT Ledger</h4><span id="pdf-product-sales-total" class="text-xs font-black text-blue-700">0 RWF</span></div>
-                                <div class="border border-blue-200 rounded-xl p-3"><table class="w-full text-left border-collapse text-[11px]"><thead><tr class="text-gray-500 uppercase text-[9px] border-b border-blue-200"><th class="py-1.5 px-2">Date</th><th class="py-1.5 px-2">Client / Product</th><th class="py-1.5 px-2 text-right">Amount</th></tr></thead><tbody id="pdf-product-sales-tbody" class="divide-y divide-gray-100 text-gray-800"></tbody></table></div>
-                            </div>
                             <!-- OPERATIONAL EXPENSES AUDIT SECTION -->
                             <div class="space-y-3 pt-2 border-t border-gray-100">
                                 <div class="flex justify-between items-center">
@@ -931,14 +836,26 @@
                                 </div>
                             </div>
 
-                            <section class="pt-4 border-t border-slate-200 space-y-2">
-                                <h4 class="text-xs font-black uppercase tracking-wider text-slate-700">Inventory Movement Summary</h4>
-                                <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
-                                    <div class="rounded-lg bg-emerald-50 p-2"><div class="text-emerald-700 font-bold">Stock purchased</div><div id="pdf-stock-purchased" class="text-sm font-black text-slate-800">0</div></div>
-                                    <div class="rounded-lg bg-blue-50 p-2"><div class="text-blue-700 font-bold">Products sold</div><div id="pdf-stock-sold" class="text-sm font-black text-slate-800">0</div></div>
-                                    <div class="rounded-lg bg-amber-50 p-2"><div class="text-amber-700 font-bold">Purchase value</div><div id="pdf-stock-purchase-value" class="text-sm font-black text-slate-800">0 RWF</div></div>
+                            
+                            <!-- SAVINGS SUMMARY -->
+                            <section class="space-y-3 pt-2 border-t border-emerald-100">
+                                <div class="flex justify-between items-center gap-3">
+                                    <h4 class="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-piggy-bank"></i> Saving Summary</h4>
+                                    <span id="pdf-saving-balance" class="text-xs font-black text-emerald-700">0 RWF</span>
                                 </div>
-                                <p class="text-[9px] text-gray-500">Inventory purchases are shown separately from operating expenses to avoid counting stock acquisition twice in the operating expense total.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                                    <div class="rounded-lg bg-emerald-50 border border-emerald-100 p-3"><p class="text-[9px] uppercase font-bold text-emerald-700">Deposits</p><p id="pdf-saving-deposits" class="text-sm font-black text-emerald-800">0 RWF</p></div>
+                                    <div class="rounded-lg bg-rose-50 border border-rose-100 p-3"><p class="text-[9px] uppercase font-bold text-rose-700">Withdrawals</p><p id="pdf-saving-withdrawals" class="text-sm font-black text-rose-800">0 RWF</p></div>
+                                    <div class="rounded-lg bg-blue-50 border border-blue-100 p-3"><p class="text-[9px] uppercase font-bold text-blue-700">Net Savings Movement</p><p id="pdf-saving-net" class="text-sm font-black text-blue-800">0 RWF</p></div>
+                                </div>
+                                <div class="border border-emerald-200 rounded-xl p-3 overflow-x-auto">
+                                    <table class="w-full text-left border-collapse text-[11px]">
+                                        <thead><tr class="text-gray-500 uppercase text-[9px] border-b border-emerald-200">
+                                            <th class="py-1.5 px-2">Date</th><th class="py-1.5 px-2">Reference</th><th class="py-1.5 px-2">Type</th><th class="py-1.5 px-2">Description</th><th class="py-1.5 px-2 text-right">Amount</th>
+                                        </tr></thead>
+                                        <tbody id="pdf-savings-tbody" class="divide-y divide-gray-100 text-gray-800"></tbody>
+                                    </table>
+                                </div>
                             </section>
                             <div class="pt-6 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-gray-500 gap-2">
                                 <p>Prepared by: <span id="pdf-footer-author" class="text-gray-900 font-semibold">Muhikira Darcie</span></p>
@@ -1113,22 +1030,7 @@ service cloud.firestore {
                             <p class="text-[10px] text-gray-500 leading-relaxed"><i class="fa-solid fa-circle-info mr-1 text-blue-500"></i> Firebase web configuration values identify your project; they are not passwords. Security depends on Authentication, correctly published Firestore Rules, account protection and secure device practices. Local browser backups remain on this device and are not protected by Firestore Rules.</p>
                         </section>
 
-                        <!-- Destructive cloud reset -->
-                        <section class="rounded-2xl border border-rose-500/30 bg-rose-500/[0.04] p-5 space-y-3">
-                            <div class="flex items-start gap-3">
-                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600"><i class="fa-solid fa-database"></i></span>
-                                <div>
-                                    <h4 class="text-sm font-extrabold text-rose-700 dark:text-rose-400">Reset Firebase Cloud Database</h4>
-                                    <p class="text-[11px] text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">Permanently delete all business data stored in this signed-in account's Firestore workspace and clear this browser's local business-data backup. Your Firebase project configuration and sign-in account will remain unchanged.</p>
-                                </div>
-                            </div>
-                            <div class="rounded-xl bg-rose-500/5 border border-rose-500/20 p-3 text-[11px] text-gray-600 dark:text-gray-300">
-                                <strong class="text-rose-700 dark:text-rose-400">This cannot be undone.</strong>
-                                The reset includes client records, clients, expenses, inventory, stock movements, bookings, projects, classroom agenda, audit history, report journals and saved app preferences for this account. Export a backup first if you may need the existing data.
-                            </div>
-                            <button type="button" id="firebase-reset-button" onclick="resetFirebaseCloudDatabase()" class="px-4 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-extrabold"><i class="fa-solid fa-trash-can mr-1.5"></i> Reset Cloud Database & Start Fresh</button>
-                            <p id="firebase-reset-status" aria-live="polite" class="text-[10px] text-gray-500">Available only while signed in to the Firebase account whose data you intend to erase.</p>
-                        </section>
+
 
                     </div>
                 </section>
@@ -1219,7 +1121,7 @@ service cloud.firestore {
     <div id="booking-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-gray-900 w-full max-w-lg rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden p-6 space-y-4">
             <div class="flex justify-between items-center pb-3 border-b border-gray-200 dark:border-gray-800">
-                <h3 class="font-bold text-gray-900 dark:text-white text-base" id="booking-modal-title">New Booking / Product Order</h3>
+                <h3 class="font-bold text-gray-900 dark:text-white text-base" id="booking-modal-title">New Service Booking</h3>
                 <button onclick="closeBookingModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4 text-xs">
@@ -1239,7 +1141,7 @@ service cloud.firestore {
                         <label class="block font-bold uppercase text-gray-700 dark:text-gray-300 mb-1">Booking Type *</label>
                         <select id="booking-type" required onchange="toggleBookingProductControls()" class="w-full px-3 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl">
                             <option value="Service Booking">Service Booking</option>
-                            <option value="Product Order">Product Order</option>
+                            
                         </select>
                     </div>
                     <div>
@@ -1378,6 +1280,7 @@ service cloud.firestore {
             records: [],
             clients: [],
             expenses: [],
+            savings: [],
             inventory: [],
             stockMovements: [],
             reportJournals: {},
@@ -1399,12 +1302,13 @@ service cloud.firestore {
         let cloudSaveTimer = null;
         let cloudListeners = [];
         const FIREBASE_CONFIG_KEY = 'mddr_firebase_config_v1';
-        const CLOUD_COLLECTIONS = ['records','clients','expenses','inventory','stockMovements','bookings','projects','classroomAgenda','auditLog'];
+        const CLOUD_COLLECTIONS = ['records','clients','expenses','savings','inventory','stockMovements','bookings','projects','classroomAgenda','auditLog'];
         const CLOUD_COLLECTION_PATH = name => db.collection('users').doc(firebaseUser.uid).collection('appData').doc(name).collection('items');
 
         window.onload = function() {
             initLiveClock();
             setDefaultDateTime();
+            if(document.getElementById('saving-date')) document.getElementById('saving-date').value = new Date().toISOString().slice(0,10);
             updateGeneratedIDPreview();
             
             // Restore locally saved application data; no network connection required.
@@ -1418,6 +1322,7 @@ service cloud.firestore {
                         records: Array.isArray(data.records) ? data.records : [],
                         clients: Array.isArray(data.clients) ? data.clients : [],
                         expenses: Array.isArray(data.expenses) ? data.expenses : [],
+                        savings: Array.isArray(data.savings) ? data.savings : [],
                         inventory: Array.isArray(data.inventory) ? data.inventory : [],
                         stockMovements: Array.isArray(data.stockMovements) ? data.stockMovements : [],
                         reportJournals: data.reportJournals && typeof data.reportJournals === 'object' ? data.reportJournals : {},
@@ -1483,7 +1388,7 @@ service cloud.firestore {
             renderRecordsTable();
             renderBookingTable();
             renderCRMTable();
-            renderInventoryTable();
+            renderSavingTable();
             const movementReferenceInput = document.getElementById('movement-reference');
             if (movementReferenceInput && !movementReferenceInput.value) movementReferenceInput.value = generatePostMovementReference();
             renderExpensesTable();
@@ -1529,10 +1434,10 @@ service cloud.firestore {
             const titles = {
                 dashboard: "Dashboard & Forecasting",
                 records: "Client Records & Ledger Directory",
-                booking: "Booking & Product Ordering",
+                booking: "Booking & Service Scheduling",
                 entry: document.getElementById('editing-record-id').value ? "Edit Client Record" : "New Client Transaction Entry",
                 crm: "CRM & Client Loyalty Directory",
-                inventory: "Stock & Inventory Management",
+                savings: "Saving Management",
                 expenses: "Operational Expenses & Net Profit",
                 reports: "Official Financial Report Generator",
                 audit: "System Audit Trail & Security Log",
@@ -1626,17 +1531,9 @@ service cloud.firestore {
         }
 
         // Canonical service taxonomy shared by all operational and reporting modules.
-        function normalizeServiceType(value) {
-            const raw = String(value || '').trim();
-            const key = raw.toLowerCase().replace(/[\s_-]+/g, ' ');
-            if (['store', 'stationery', 'product sale', 'product sales', 'inventory linked product sale', 'inventory linked product sales'].includes(key)) return 'PRODUCT';
-            if (key === 'irembo') return 'IREMBO';
-            if (key === 'it') return 'IT';
-            if (key === 'land' || key === 'land only') return 'LAND';
-            return raw || 'Other';
-        }
+        function normalizeServiceType(value) { return 'Service'; }
 
-        function displayServiceType(value) { return normalizeServiceType(value) === 'LAND' ? 'Land Only' : normalizeServiceType(value); }
+        function displayServiceType(value) { return 'Service'; }
 
         function generateUniqueReference(prefix, collection, field = 'id') {
             const used = new Set((collection || []).map(item => String(item?.[field] || '')));
@@ -1688,7 +1585,7 @@ service cloud.firestore {
             });
 
             state.records.forEach(record => {
-                record.serviceType = normalizeServiceType(record.serviceType || record.service_type || record.serviceCategory);
+                record.serviceType = 'Service';
                 if (record.service_type) record.service_type = record.serviceType;
                 if (record.serviceCategory) record.serviceCategory = record.serviceType;
                 if (record.clientId && oldToNew.has(String(record.clientId))) {
@@ -1706,7 +1603,7 @@ service cloud.firestore {
             });
 
             state.bookings.forEach(booking => {
-                if (booking.serviceType || booking.service_type || booking.serviceCategory) booking.serviceType = normalizeServiceType(booking.serviceType || booking.service_type || booking.serviceCategory);
+                if (booking.serviceType || booking.service_type || booking.serviceCategory) booking.serviceType = 'Service';
                 if (booking.clientId && oldToNew.has(String(booking.clientId))) {
                     booking.clientId = oldToNew.get(String(booking.clientId));
                     return;
@@ -2147,7 +2044,7 @@ service cloud.firestore {
             document.getElementById('booking-status').disabled = false;
             document.getElementById('booking-amount').dataset.autoPrice = 'true';
             document.getElementById('booking-quantity').value = 1;
-            document.getElementById('booking-modal-title').textContent = 'New Booking / Product Order';
+            document.getElementById('booking-modal-title').textContent = 'New Service Booking';
             setDefaultDateTime();
             populateBookingProductOptions();
             toggleBookingProductControls();
@@ -2297,51 +2194,9 @@ service cloud.firestore {
             });
         }
 
-        // --- INVENTORY-LINKED SALES FROM CLIENT REGISTRATION ---
-        function populateEntryProductOptions(selectedId = '') {
-            const select = document.getElementById('entry-product-id');
-            if (!select) return;
-            const products = state.inventory || [];
-            select.innerHTML = '<option value="">Select product from inventory</option>' + products.map(p => `<option value="${inventoryEscape(p.id)}">${inventoryEscape(p.name)} · ${inventoryEscape(p.sku || 'No SKU')} · ${inventoryEscape(inventoryOnHandLabel(p))} (${inventoryStockUnits(p)} sellable units) available</option>`).join('');
-            if (selectedId) select.value = selectedId;
-        }
-        function toggleEntryProductSaleControls() {
-            const isSale = document.getElementById('entry-service-type')?.value === 'PRODUCT';
-            const panel = document.getElementById('entry-product-sale-controls');
-            const select = document.getElementById('entry-product-id');
-            const quantity = document.getElementById('entry-product-quantity');
-            if (panel) panel.classList.toggle('hidden', !isSale);
-            if (select) select.required = isSale;
-            if (quantity) quantity.required = isSale;
-            if (isSale) {
-                populateEntryProductOptions(select?.value || '');
-                handleEntryProductSelect(false);
-            }
-        }
-        function handleEntryProductSelect(updateDescription = true) {
-            const select = document.getElementById('entry-product-id');
-            const item = (state.inventory || []).find(p => p.id === select?.value);
-            const qty = Math.max(0, Number(document.getElementById('entry-product-quantity')?.value || 0));
-            const hint = document.getElementById('entry-product-stock-hint');
-            if (!item) {
-                if (hint) hint.textContent = 'Select a product to view its available stock and selling price. Stock is deducted when the sale is saved.';
-                return;
-            }
-            const stockUnits = Math.max(1, Number(item.itemsPerUnit || 1));
-            const onHand = Number(item.qty || 0);
-            const individualMode = stockUnits > 1;
-            const qtyInput = document.getElementById('entry-product-quantity');
-            const measuredUnit = ['Kg', 'Litre(s)'].includes(item.type);
-            if (qtyInput) { qtyInput.step = (measuredUnit || individualMode) ? 'any' : '1'; qtyInput.min = measuredUnit ? '0.01' : '1'; }
-            const available = onHand * stockUnits;
-            const soldStockUnits = qty / stockUnits;
-            const pricePerSellableUnit = Number(item.price || 0) / stockUnits;
-            const total = pricePerSellableUnit * qty;
-            if (updateDescription) document.getElementById('entry-service').value = item.name;
-            const amount = document.getElementById('entry-amount');
-            if (amount) { amount.value = total.toFixed(2).replace(/\.00$/, ''); amount.dataset.inventoryAutoPrice = 'true'; }
-            if (hint) hint.textContent = `Available: ${individualMode ? available.toLocaleString() + ' individual items' : onHand.toLocaleString() + ' ' + formatInventoryUnit(item.type)} · Enter quantity in ${individualMode ? 'individual items' : formatInventoryUnit(item.type)} · Stock unit: ${item.type || 'unit'} contains ${stockUnits} sellable unit(s) · Price per ${individualMode ? 'individual item' : formatInventoryUnit(item.type)}: ${formatMoney(pricePerSellableUnit)} · Sale total: ${formatMoney(total)} · Stock deduction: ${soldStockUnits.toLocaleString()} ${formatInventoryUnit(item.type)}.`;
-        }
+        function populateEntryProductOptions() {}
+        function toggleEntryProductSaleControls() {}
+        function handleEntryProductSelect() {}
 
         // --- CLIENT FORM SUBMISSION & MANAGEMENT ---
         function handleFormSubmit(e) {
@@ -2350,14 +2205,14 @@ service cloud.firestore {
             const selectedClientId = document.getElementById('selected-client-id').value;
             const name = document.getElementById('entry-name').value.trim();
             const phone = document.getElementById('entry-phone').value.trim();
-            const serviceType = document.getElementById('entry-service-type').value;
+            const serviceType = 'Service';
             const service = document.getElementById('entry-service').value.trim();
             const amount = parseFloat(document.getElementById('entry-amount').value) || 0;
             const method = document.getElementById('entry-method').value;
             const date = document.getElementById('entry-date').value;
             const time = document.getElementById('entry-time').value;
             const comment = document.getElementById('entry-comment').value.trim();
-            const isInventorySale = serviceType === 'PRODUCT';
+            const isInventorySale = false;
             const productId = isInventorySale ? document.getElementById('entry-product-id').value : '';
             const productQty = isInventorySale ? Math.max(0, Number(document.getElementById('entry-product-quantity').value || 0)) : 0;
             const linkedProduct = isInventorySale ? (state.inventory || []).find(p => p.id === productId) : null;
@@ -2498,16 +2353,7 @@ service cloud.firestore {
 
         // --- RECORDS TABLE RENDERING & FILTERS ---
         // Each service type has a distinct badge color in Client Records & Ledger.
-        function getServiceTypeBadgeClass(serviceType) {
-            const colors = {
-                IREMBO: 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/30 dark:text-emerald-400',
-                IT: 'bg-blue-500/10 text-blue-600 border border-blue-500/30 dark:text-blue-400',
-                LAND: 'bg-amber-500/10 text-amber-700 border border-amber-500/30 dark:text-amber-400',
-                PRODUCT: 'bg-purple-500/10 text-purple-600 border border-purple-500/30 dark:text-purple-400',
-                Other: 'bg-rose-500/10 text-rose-700 border border-rose-500/30 dark:text-rose-400'
-            };
-            return colors[String(serviceType || 'Other')] || 'bg-slate-500/10 text-slate-700 border border-slate-500/30 dark:text-slate-300';
-        }
+        function getServiceTypeBadgeClass() { return 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/30 dark:text-emerald-400'; }
 
         // Normalize legacy payment method values after the terminology update.
         function normalizePaymentMethod(method) {
@@ -2986,7 +2832,7 @@ service cloud.firestore {
             const movementForm=document.querySelector('#inventory-movement-panel form'); if(movementForm) movementForm.reset();
             document.getElementById('movement-date').value = new Date().toISOString().slice(0,10);
             document.getElementById('movement-reference').value = generatePostMovementReference();
-            renderInventoryTable(); renderReportPreview(); renderDashboard();
+            renderSavingTable(); renderReportPreview(); renderDashboard();
             showToast(type === 'Purchase' ? 'Purchase posted. Stock quantity and average unit cost updated.' : 'Stock movement posted.', 'success');
         }
 
@@ -3056,6 +2902,91 @@ service cloud.firestore {
                 const moves=(state.stockMovements||[]).slice(0,100);
                 mt.innerHTML=moves.length?moves.map(m=>`<tr><td class="p-3">${inventoryEscape(m.date||'')}</td><td class="p-3 font-semibold">${inventoryEscape(m.productName||'')}</td><td class="p-3">${inventoryEscape(m.type||'')}</td><td class="p-3 text-right font-bold ${Number(m.qty)<0?'text-rose-600':'text-emerald-600'}">${Number(m.qty)>0?'+':''}${Number(m.qty||0)}</td><td class="p-3 space-y-1">${m.reference?`<div>${inventoryEscape(m.reference)}</div>`:''}${m.note?`<div class="text-gray-500">${inventoryEscape(m.note)}</div>`:''}${!m.reference&&!m.note?'<span class="text-gray-400">—</span>':''}</td><td class="p-3 text-gray-500">${inventoryEscape(m.recordedAt||'')}</td></tr>`).join(''):'<tr><td colspan="6" class="p-5 text-center text-gray-400">No stock movements recorded yet.</td></tr>';
             }
+        }
+
+        // --- SAVING MANAGEMENT ---
+        function resetSavingForm() {
+            const form = document.getElementById('saving-form');
+            if (!form) return;
+            form.reset();
+            document.getElementById('saving-edit-id').value = '';
+            document.getElementById('saving-date').value = new Date().toISOString().slice(0,10);
+            document.getElementById('saving-submit-btn').innerHTML = '<i class="fa-solid fa-plus mr-1"></i> Save';
+            document.getElementById('saving-cancel-wrap').classList.add('hidden');
+        }
+        function handleSavingSubmit(e) {
+            e.preventDefault();
+            const editingId = document.getElementById('saving-edit-id').value;
+            const type = document.getElementById('saving-type').value;
+            const amount = Number(document.getElementById('saving-amount').value);
+            const date = document.getElementById('saving-date').value;
+            const description = document.getElementById('saving-description').value.trim();
+            const method = document.getElementById('saving-method').value;
+            const notes = document.getElementById('saving-notes').value.trim();
+            if (!(amount > 0) || !date || !description) { showToast('Enter a valid amount, date and description.', 'alert'); return; }
+            if (!Array.isArray(state.savings)) state.savings = [];
+            if (type === 'Withdrawal') {
+                const available = state.savings.reduce((sum, item) => sum + (item.type === 'Deposit' ? Number(item.amount) : -Number(item.amount)), 0);
+                const prior = editingId ? state.savings.find(x => x.id === editingId) : null;
+                const adjustedAvailable = available + (prior?.type === 'Withdrawal' ? Number(prior.amount) : prior?.type === 'Deposit' ? -Number(prior.amount) : 0);
+                if (amount > adjustedAvailable) { showToast(`Insufficient savings. Available balance: ${formatMoney(adjustedAvailable)}.`, 'alert'); return; }
+            }
+            const item = {id: editingId || ('SAV-' + Math.random().toString(36).slice(2,9).toUpperCase()), type, amount, date, description, method, notes, updatedAt: new Date().toISOString()};
+            if (editingId) {
+                const index = state.savings.findIndex(x => x.id === editingId);
+                if (index >= 0) state.savings[index] = {...state.savings[index], ...item};
+                logAudit(`Updated saving ${item.id} (${type}: ${amount} RWF)`);
+            } else {
+                item.createdAt = new Date().toISOString();
+                state.savings.unshift(item);
+                logAudit(`Recorded saving ${item.id} (${type}: ${amount} RWF)`);
+            }
+            saveState();
+            resetSavingForm();
+            renderSavingTable();
+            showToast(editingId ? 'Saving transaction updated.' : 'Saving transaction recorded.', 'success');
+        }
+        function editSaving(id) {
+            const item = (state.savings || []).find(x => x.id === id);
+            if (!item) return;
+            document.getElementById('saving-edit-id').value = item.id;
+            document.getElementById('saving-type').value = item.type;
+            document.getElementById('saving-amount').value = item.amount;
+            document.getElementById('saving-date').value = item.date;
+            document.getElementById('saving-description').value = item.description || '';
+            document.getElementById('saving-method').value = item.method || 'Cash';
+            document.getElementById('saving-notes').value = item.notes || '';
+            document.getElementById('saving-submit-btn').innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i> Update';
+            document.getElementById('saving-cancel-wrap').classList.remove('hidden');
+            document.getElementById('saving-form').scrollIntoView({behavior:'smooth', block:'start'});
+        }
+        function deleteSaving(id) {
+            const item = (state.savings || []).find(x => x.id === id);
+            if (!item || !confirm(`Delete saving transaction ${id}?`)) return;
+            state.savings = state.savings.filter(x => x.id !== id);
+            logAudit(`Deleted saving transaction ${id}`);
+            saveState(); renderSavingTable(); showToast('Saving transaction deleted.', 'info');
+        }
+        function renderSavingTable() {
+            const tbody = document.getElementById('saving-table-body');
+            if (!tbody) return;
+            const all = [...(state.savings || [])].sort((a,b) => String(a.date).localeCompare(String(b.date)) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+            let balance = 0, deposits = 0, withdrawals = 0;
+            const rows = all.map(item => {
+                const amount = Number(item.amount || 0);
+                if (item.type === 'Deposit') { deposits += amount; balance += amount; }
+                else { withdrawals += amount; balance -= amount; }
+                return {...item, runningBalance:balance};
+            }).reverse();
+            const set = (id, value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
+            set('saving-kpi-balance', formatMoney(deposits-withdrawals));
+            set('saving-kpi-deposits', formatMoney(deposits));
+            set('saving-kpi-withdrawals', formatMoney(withdrawals));
+            set('saving-kpi-count', all.length);
+            const query=(document.getElementById('saving-search')?.value || '').toLowerCase();
+            const filter=document.getElementById('saving-filter')?.value || 'ALL';
+            const filtered=rows.filter(x => (filter==='ALL'||x.type===filter) && [x.id,x.description,x.method,x.notes].join(' ').toLowerCase().includes(query));
+            tbody.innerHTML = filtered.length ? filtered.map(x => `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50"><td class="p-3">${crmSafe(x.date || '')}</td><td class="p-3 font-mono font-bold text-emerald-600">${crmSafe(x.id)}</td><td class="p-3"><span class="px-2 py-1 rounded-full text-[10px] font-bold ${x.type==='Deposit'?'bg-emerald-500/10 text-emerald-600':'bg-rose-500/10 text-rose-600'}">${crmSafe(x.type)}</span></td><td class="p-3"><div class="font-semibold">${crmSafe(x.description)}</div>${x.notes?`<div class="text-[10px] text-gray-500">${crmSafe(x.notes)}</div>`:''}</td><td class="p-3">${crmSafe(x.method || 'Cash')}</td><td class="p-3 text-right font-bold ${x.type==='Deposit'?'text-emerald-600':'text-rose-600'}">${x.type==='Deposit'?'+':'−'}${formatMoney(x.amount)}</td><td class="p-3 text-right font-bold">${formatMoney(x.runningBalance)}</td><td class="p-3"><div class="flex justify-center gap-3"><button title="Edit" onclick="editSaving('${x.id}')" class="text-blue-600"><i class="fa-solid fa-pen-to-square"></i></button><button title="Delete" onclick="deleteSaving('${x.id}')" class="text-rose-600"><i class="fa-solid fa-trash-can"></i></button></div></td></tr>`).join('') : '<tr><td colspan="8" class="p-6 text-center text-gray-400">No saving transactions found. Record your first deposit or withdrawal above.</td></tr>';
         }
 
         // --- EXPENSES MANAGEMENT ---
@@ -3575,36 +3506,36 @@ service cloud.firestore {
 
             let reportRecords = state.records || [];
             let reportExpenses = state.expenses || [];
-            let reportMovements = state.stockMovements || [];
+            let reportSavings = state.savings || [];
 
             if(preset === 'today') {
                 reportRecords = reportRecords.filter(r => r.date === todayStr);
                 reportExpenses = reportExpenses.filter(e => e.date === todayStr);
-                reportMovements = reportMovements.filter(m => m.date === todayStr);
+                reportSavings = reportSavings.filter(x => x.date === todayStr);
             } else if(preset === 'week') {
                 const now = new Date();
                 const weekAgo = new Date(now.setDate(now.getDate() - 7)).toISOString().split('T')[0];
                 reportRecords = reportRecords.filter(r => r.date >= weekAgo);
                 reportExpenses = reportExpenses.filter(e => e.date >= weekAgo);
-                reportMovements = reportMovements.filter(m => m.date >= weekAgo);
+                reportSavings = reportSavings.filter(x => x.date >= weekAgo);
             } else if(preset === 'month') {
                 const now = new Date();
                 const monthAgo = new Date(now.setMonth(now.getMonth() - 1)).toISOString().split('T')[0];
                 reportRecords = reportRecords.filter(r => r.date >= monthAgo);
                 reportExpenses = reportExpenses.filter(e => e.date >= monthAgo);
-                reportMovements = reportMovements.filter(m => m.date >= monthAgo);
+                reportSavings = reportSavings.filter(x => x.date >= monthAgo);
             } else if(preset === 'custom') {
                 const dateFrom = document.getElementById('report-date-from')?.value;
                 const dateTo = document.getElementById('report-date-to')?.value;
                 if(dateFrom) {
                     reportRecords = reportRecords.filter(r => r.date >= dateFrom);
                     reportExpenses = reportExpenses.filter(e => e.date >= dateFrom);
-                    reportMovements = reportMovements.filter(m => m.date >= dateFrom);
+                    reportSavings = reportSavings.filter(x => x.date >= dateFrom);
                 }
                 if(dateTo) {
                     reportRecords = reportRecords.filter(r => r.date <= dateTo);
                     reportExpenses = reportExpenses.filter(e => e.date <= dateTo);
-                    reportMovements = reportMovements.filter(m => m.date <= dateTo);
+                    reportSavings = reportSavings.filter(x => x.date <= dateTo);
                 }
             }
 
@@ -3624,109 +3555,45 @@ service cloud.firestore {
             document.getElementById('pdf-total-exp').textContent = formatMoney(totalExp);
             document.getElementById('pdf-net-prof').textContent = formatMoney(netProf);
 
-            // Populate IREMBO Table
-            const iremboRecords = reportRecords.filter(r => normalizeServiceType(r.serviceType || r.service_type || r.serviceCategory) === 'IREMBO');
-            const iremboTotal = iremboRecords.reduce((sum, r) => sum + (parseFloat(r.amount) || 0), 0);
-            document.getElementById('pdf-irembo-total').textContent = formatMoney(iremboTotal);
-
-            const iremboTbody = document.getElementById('pdf-irembo-tbody');
-            iremboTbody.innerHTML = '';
-            if(iremboRecords.length === 0) {
-                iremboTbody.innerHTML = `<tr><td colspan="3" class="py-2 px-2 text-center text-gray-400">No IREMBO records.</td></tr>`;
-            } else {
-                iremboRecords.forEach(r => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td class="py-1.5 px-2 font-semibold">${r.name}</td>
-                        <td class="py-1.5 px-2 text-gray-600 whitespace-normal break-words">${r.service}</td>
-                        <td class="py-1.5 px-2 text-right font-bold text-emerald-600">${formatMoney(r.amount)}</td>
-                    `;
-                    iremboTbody.appendChild(tr);
-                });
+            // Consolidate all service categories into one report ledger.
+            const servicesTotal = reportRecords.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+            const servicesTotalEl = document.getElementById('pdf-services-total');
+            if (servicesTotalEl) servicesTotalEl.textContent = formatMoney(servicesTotal);
+            const servicesBody = document.getElementById('pdf-services-tbody');
+            if (servicesBody) {
+                const rows = [...reportRecords].sort((a,b) => String(a.date || '').localeCompare(String(b.date || '')));
+                servicesBody.innerHTML = rows.length ? rows.map(r => `
+                    <tr>
+                        <td class="py-1.5 px-2 text-gray-500">${crmSafe(r.date || '')}</td>
+                        <td class="py-1.5 px-2 font-semibold">${crmSafe(r.name || '')}</td>
+                        <td class="py-1.5 px-2">${crmSafe(r.serviceType || r.service_type || r.serviceCategory || 'Service')}</td>
+                        <td class="py-1.5 px-2 whitespace-normal break-words">${crmSafe(r.service || r.description || '')}</td>
+                        <td class="py-1.5 px-2 text-right font-bold text-emerald-700">${formatMoney(r.amount)}</td>
+                    </tr>`).join('') : '<tr><td colspan="5" class="py-2 px-2 text-center text-gray-400">No service records in this reporting period.</td></tr>';
             }
 
-            // Populate IT Table
-            const itRecords = reportRecords.filter(r => normalizeServiceType(r.serviceType || r.service_type || r.serviceCategory) === 'IT');
-            const itTotal = itRecords.reduce((sum, r) => sum + (parseFloat(r.amount) || 0), 0);
-            document.getElementById('pdf-it-total').textContent = formatMoney(itTotal);
-
-            const itTbody = document.getElementById('pdf-it-tbody');
-            itTbody.innerHTML = '';
-            if(itRecords.length === 0) {
-                itTbody.innerHTML = `<tr><td colspan="3" class="py-2 px-2 text-center text-gray-400">No IT records.</td></tr>`;
-            } else {
-                itRecords.forEach(r => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td class="py-1.5 px-2 font-semibold">${r.name}</td>
-                        <td class="py-1.5 px-2 text-gray-600 whitespace-normal break-words">${r.service}</td>
-                        <td class="py-1.5 px-2 text-right font-bold text-blue-600">${formatMoney(r.amount)}</td>
-                    `;
-                    itTbody.appendChild(tr);
-                });
-            }
-
-            // Populate Land Services Table
-            const landRecords = reportRecords.filter(r => normalizeServiceType(r.serviceType || r.service_type || r.serviceCategory) === 'LAND');
-            const landTotal = landRecords.reduce((sum, r) => sum + (parseFloat(r.amount) || 0), 0);
-            document.getElementById('pdf-land-total').textContent = formatMoney(landTotal);
-            const landTbody = document.getElementById('pdf-land-tbody');
-            landTbody.innerHTML = '';
-            if(landRecords.length === 0) {
-                landTbody.innerHTML = `<tr><td colspan="3" class="py-2 px-2 text-center text-gray-400">No Land records.</td></tr>`;
-            } else {
-                landRecords.forEach(r => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td class="py-1.5 px-2 font-semibold">${r.name}</td>
-                        <td class="py-1.5 px-2 text-gray-600 whitespace-normal break-words">${r.service}</td>
-                        <td class="py-1.5 px-2 text-right font-bold text-amber-600">${formatMoney(r.amount)}</td>
-                    `;
-                    landTbody.appendChild(tr);
-                });
-            }
-
+            // Add savings activity and the overall current savings balance.
+            const savingDeposits = reportSavings.filter(x => x.type === 'Deposit').reduce((sum,x) => sum + (Number(x.amount) || 0), 0);
+            const savingWithdrawals = reportSavings.filter(x => x.type === 'Withdrawal').reduce((sum,x) => sum + (Number(x.amount) || 0), 0);
+            const savingNet = savingDeposits - savingWithdrawals;
+            const savingBalance = (state.savings || []).reduce((sum,x) => sum + (x.type === 'Deposit' ? 1 : -1) * (Number(x.amount) || 0), 0);
             const setReportText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
-            // Report all non-core service categories; Store and Stationery are normalized to PRODUCT.
-            const coreTypes = new Set(['IREMBO','IT','LAND','PRODUCT']);
-            const additionalGroups = {};
-            reportRecords.filter(r => !coreTypes.has(normalizeServiceType(r.serviceType || r.service_type || r.serviceCategory))).forEach(r => {
-                const type = normalizeServiceType(r.serviceType || r.service_type || r.serviceCategory);
-                (additionalGroups[type] ||= []).push(r);
-            });
-            const additionalContainer = document.getElementById('pdf-other-services-content');
-            const additionalTotal = Object.values(additionalGroups).flat().reduce((sum,r)=>sum+(Number(r.amount)||0),0);
-            setReportText('pdf-other-services-total', formatMoney(additionalTotal));
-            const additionalHeading=document.getElementById('pdf-other-services-heading');
-            if(additionalHeading){const names=Object.keys(additionalGroups).sort((a,b)=>a.localeCompare(b));additionalHeading.innerHTML='<i class="fa-solid fa-layer-group mr-1"></i> '+(names.length?names.map(n=>crmSafe(n)).join(' · '):'Additional service categories');}
-            if(additionalContainer){
-                const entries=Object.entries(additionalGroups).sort((a,b)=>a[0].localeCompare(b[0]));
-                additionalContainer.innerHTML=entries.length ? entries.map(([type,items])=>{
-                    const subtotal=items.reduce((sum,r)=>sum+(Number(r.amount)||0),0);
-                    const rows=items.map(r=>`<tr><td class="py-1 px-2 font-semibold">${crmSafe(r.name||'')}</td><td class="py-1 px-2">${crmSafe(r.service||'')}</td><td class="py-1 px-2 text-right font-bold">${formatMoney(r.amount)}</td></tr>`).join('');
-                    return `<div class="rounded-lg border border-gray-200 bg-white p-3"><div class="flex justify-between gap-2 mb-2"><strong class="text-[11px] uppercase text-gray-700">${crmSafe(type)}</strong><strong class="text-[11px] text-emerald-700">${formatMoney(subtotal)}</strong></div><div class="overflow-x-auto"><table class="w-full text-[10px]"><thead><tr class="text-gray-500 border-b"><th class="py-1 px-2 text-left">Client</th><th class="py-1 px-2 text-left">Service</th><th class="py-1 px-2 text-right">Amount</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
-                }).join('') : '<p class="text-xs text-gray-400">No additional service records in this reporting period.</p>';
+            setReportText('pdf-saving-deposits', formatMoney(savingDeposits));
+            setReportText('pdf-saving-withdrawals', formatMoney(savingWithdrawals));
+            setReportText('pdf-saving-net', formatMoney(savingNet));
+            setReportText('pdf-saving-balance', formatMoney(savingBalance));
+            const savingsBody = document.getElementById('pdf-savings-tbody');
+            if (savingsBody) {
+                const rows = [...reportSavings].sort((a,b) => String(a.date || '').localeCompare(String(b.date || '')));
+                savingsBody.innerHTML = rows.length ? rows.map(x => `
+                    <tr>
+                        <td class="py-1.5 px-2 text-gray-500">${crmSafe(x.date || '')}</td>
+                        <td class="py-1.5 px-2 font-mono">${crmSafe(x.id || '')}</td>
+                        <td class="py-1.5 px-2 font-semibold ${x.type === 'Deposit' ? 'text-emerald-700' : 'text-rose-700'}">${crmSafe(x.type || '')}</td>
+                        <td class="py-1.5 px-2">${crmSafe(x.description || '')}${x.notes ? `<div class="text-[10px] text-gray-500">${crmSafe(x.notes)}</div>` : ''}</td>
+                        <td class="py-1.5 px-2 text-right font-bold">${formatMoney(x.amount)}</td>
+                    </tr>`).join('') : '<tr><td colspan="5" class="py-2 px-2 text-center text-gray-400">No saving transactions in this reporting period.</td></tr>';
             }
-
-            // PRODUCT are stored as revenue records when a linked product order is completed.
-            const productSales = reportRecords.filter(r => r.recordType === 'Product Sale' || normalizeServiceType(r.serviceType || r.service_type || r.serviceCategory) === 'PRODUCT');
-            const productSalesTotal = productSales.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-            const productSalesTotalEl = document.getElementById('pdf-product-sales-total');
-            if (productSalesTotalEl) productSalesTotalEl.textContent = formatMoney(productSalesTotal);
-            const productSalesBody = document.getElementById('pdf-product-sales-tbody');
-            if (productSalesBody) {
-                productSalesBody.innerHTML = productSales.length ? productSales.map(r => `<tr><td class="py-1.5 px-2">${crmSafe(r.date || '')}</td><td class="py-1.5 px-2"><strong>${crmSafe(r.name || '')}</strong><div class="text-[10px] text-gray-500">${crmSafe(r.service || '')}</div></td><td class="py-1.5 px-2 text-right font-bold text-blue-700">${formatMoney(r.amount)}</td></tr>`).join('') : '<tr><td colspan="3" class="py-2 px-2 text-center text-gray-400">No PRODUCT recorded.</td></tr>';
-            }
-
-            // Inventory purchases are assets/stock acquisitions, so they are reported separately from operating expenses.
-            const purchaseMovements = reportMovements.filter(m => m.type === 'Purchase');
-            const soldMovements = reportMovements.filter(m => m.type === 'Sale');
-            const purchasedQty = purchaseMovements.reduce((sum, m) => sum + Math.abs(Number(m.qty) || 0), 0);
-            const soldQty = soldMovements.reduce((sum, m) => sum + Math.abs(Number(m.qty) || 0), 0);
-            const purchaseValue = purchaseMovements.reduce((sum, m) => sum + (Number(m.totalCost) || (Math.abs(Number(m.qty) || 0) * Number((state.inventory || []).find(p => p.id === m.productId)?.cost || 0))), 0);
-            setReportText('pdf-stock-purchased', purchasedQty.toLocaleString());
-            setReportText('pdf-stock-sold', soldQty.toLocaleString());
-            setReportText('pdf-stock-purchase-value', formatMoney(purchaseValue));
 
             // Populate Expenses Table
             document.getElementById('pdf-expenses-summary-badge').textContent = `Total Outlays: ${formatMoney(totalExp)}`;
@@ -4111,118 +3978,6 @@ service cloud.firestore {
                 firebaseSetStatus('Signed out. This device will continue saving locally.');
                 showToast('Signed out of Firebase.', 'success');
             } catch(error) { showToast(firebaseAuthErrorMessage(error), 'alert'); }
-        }
-
-        async function deleteFirestoreCollectionContents(collectionRef) {
-            // Delete in bounded batches so collections larger than Firestore's
-            // 500-write batch limit can also be cleared safely.
-            while(true) {
-                const snapshot = await collectionRef.limit(400).get();
-                if(snapshot.empty) break;
-                const batch = db.batch();
-                snapshot.docs.forEach(doc => batch.delete(doc.ref));
-                await batch.commit();
-                if(snapshot.size < 400) break;
-            }
-        }
-
-        async function resetFirebaseCloudDatabase() {
-            const button = document.getElementById('firebase-reset-button');
-            const status = document.getElementById('firebase-reset-status');
-            if(!firebaseUser || !db || !cloudSyncReady) {
-                showToast('Sign in to the verified Firebase account and wait for cloud sync before resetting.', 'alert');
-                return;
-            }
-
-            const accountLabel = firebaseUser.email || firebaseUser.uid;
-            const confirmation = prompt(
-                'PERMANENT DATABASE RESET\n\nThis will delete all business data in the Firestore workspace for ' +
-                accountLabel +
-                ' AND clear this browser’s local business-data backup.\n\nType DELETE ALL DATA to continue:'
-            );
-            if(confirmation !== 'DELETE ALL DATA') {
-                if(confirmation !== null) showToast('Reset cancelled. The confirmation text did not match.', 'info');
-                return;
-            }
-            if(!confirm('FINAL WARNING: All cloud business records and the local backup will be permanently erased. Continue?')) return;
-
-            const originalLabel = button ? button.innerHTML : '';
-            if(button) { button.disabled = true; button.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Resetting database...'; }
-            if(status) status.textContent = 'Reset in progress. Do not close or reload this page.';
-            try {
-                // Stop listeners and pending writes first; otherwise a listener or
-                // delayed save could repopulate data while deletion is underway.
-                if(cloudSaveTimer) { clearTimeout(cloudSaveTimer); cloudSaveTimer = null; }
-                cloudSyncReady = false;
-                cloudSyncInProgress = false;
-                applyingCloudSnapshot = true;
-                cloudListeners.forEach(unsubscribe => { try { unsubscribe(); } catch(e) {} });
-                cloudListeners = [];
-
-                const appDataRef = db.collection('users').doc(firebaseUser.uid).collection('appData');
-                for(const name of CLOUD_COLLECTIONS.concat(['reportJournals'])) {
-                    await deleteFirestoreCollectionContents(appDataRef.doc(name).collection('items'));
-                }
-                await appDataRef.doc('settings').delete().catch(error => {
-                    if(error.code !== 'not-found') throw error;
-                });
-
-                // Clear the local copy as well, so old offline data cannot be
-                // uploaded again when the account reconnects.
-                state = {
-                    currency: 'RWF',
-                    fontSize: 'md',
-                    records: [],
-                    clients: [],
-                    expenses: [],
-                    inventory: [],
-                    stockMovements: [],
-                    reportJournals: {},
-                    bookings: [],
-                    projects: [],
-                    classroomAgenda: [],
-                    auditLog: []
-                };
-                cloudBaseline = null;
-                localStorage.removeItem('mddr_offline_state_v1');
-                refreshAllViews();
-                try {
-                    localStorage.setItem('mddr_offline_state_v1', JSON.stringify(state));
-                } catch(storageError) {
-                    console.warn('Could not recreate the empty local backup:', storageError);
-                }
-
-                applyingCloudSnapshot = false;
-                startFirestoreListeners();
-                if(status) status.textContent = 'Reset completed. Cloud workspace and local business data are empty; ready for new records.';
-                showToast('Firebase database reset successfully. You can start from scratch.', 'success');
-            } catch(error) {
-                console.error('Firebase database reset failed:', error);
-                applyingCloudSnapshot = false;
-                cloudSyncReady = false;
-                if(status) status.textContent = 'Reset failed: ' + error.message + '. Check Firestore permissions and reconnect before trying again.';
-                firebaseSetStatus('Database reset failed: ' + error.message, false, true);
-                showToast('Database reset failed. Some data may remain; check Firebase permissions and retry.', 'alert');
-            } finally {
-                if(button) { button.disabled = false; button.innerHTML = originalLabel; }
-            }
-        }
-
-        function firebaseAuthErrorMessage(error) {
-            const messages = {
-                'auth/email-already-in-use':'This email already has an account. Sign in instead.',
-                'auth/invalid-email':'The email address is invalid.',
-                'auth/weak-password':'Use a stronger password with at least 6 characters.',
-                'auth/user-not-found':'No account was found for this email.',
-                'auth/wrong-password':'The password is incorrect.',
-                'auth/invalid-credential':'The email or password is incorrect.',
-                'auth/operation-not-allowed':'Enable Email/Password sign-in in Firebase Authentication.'
-            };
-            return messages[error.code] || error.message || 'Firebase authentication failed.';
-        }
-
-        function cloudDocId(value, fallback) {
-            return String(value ?? fallback).replaceAll('/', '_').replaceAll('.', '_').slice(0, 1400);
         }
 
         function cloudClone(value) {
