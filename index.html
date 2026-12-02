@@ -39,10 +39,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 
-    <!-- Firebase compatibility SDKs: Authentication + Cloud Firestore -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -241,10 +237,7 @@
                     <i class="fa-solid fa-clock-rotate-left w-5 text-center text-lg"></i>
                     <span>Audit Trail Log</span>
                 </button>
-                <button onclick="switchTab('cloud')" id="nav-cloud" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all">
-                    <i class="fa-solid fa-cloud w-5 text-center text-lg"></i>
-                    <span>Firebase Cloud Database</span>
-                </button>
+
                 <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all">
                     <i class="fa-solid fa-gear w-5 text-center text-lg"></i>
                     <span>App Settings</span>
@@ -255,7 +248,7 @@
             <div class="p-4 border-t border-gray-200 dark:border-gray-800">
                 <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                     <span id="sidebar-cloud-status" class="font-medium flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Offline Mode</span>
-                    <span id="sidebar-storage-label" class="text-emerald-600 dark:text-emerald-400 font-bold">Local + Cloud</span>
+                    <span id="sidebar-storage-label" class="text-emerald-600 dark:text-emerald-400 font-bold">Local Database</span>
                 </div>
             </div>
         </aside>
@@ -932,115 +925,12 @@
                     </div>
                 </section>
 
-                <!-- FIREBASE CLOUD DATABASE: separate home sidebar destination -->
-                <section id="tab-cloud" class="tab-content hidden max-w-4xl mx-auto space-y-6">
-                    <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-5 sm:p-6 shadow-sm space-y-5">
-                        <div>
-                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Firebase Cloud Database</h3>
-                            <p class="text-xs text-gray-500 mt-1">Manage authenticated cloud synchronisation, account access and database security.</p>
-                        </div>
-                        <!-- Firebase Cloud Database: privacy, confidentiality, integrity and authenticity -->
-                        <section class="p-5 sm:p-6 rounded-2xl border border-blue-500/25 bg-blue-500/[0.04] dark:bg-blue-500/[0.06] space-y-5">
-                            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-                                <div>
-                                    <div class="flex items-center gap-2">
-                                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400"><i class="fa-solid fa-shield-halved"></i></span>
-                                        <div>
-                                            <h4 class="font-extrabold text-sm text-gray-900 dark:text-white">Firebase Cloud Database</h4>
-                                            <p class="text-[10px] uppercase tracking-wider font-bold text-blue-600 dark:text-blue-400 mt-0.5">Secure data synchronisation</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs text-gray-500 mt-3 max-w-2xl">Synchronise business records across your trusted devices using an authenticated, account-isolated Firestore workspace.</p>
-                                </div>
-                                <span id="firebase-connection-badge" class="shrink-0 text-[10px] font-bold px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-600">Not configured</span>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <label class="text-[10px] font-bold uppercase tracking-wide text-gray-500">Firebase API Key
-                                    <input id="firebase-api-key" type="text" autocomplete="off" placeholder="AIza..." class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
-                                </label>
-                                <label class="text-[10px] font-bold uppercase tracking-wide text-gray-500">Project ID
-                                    <input id="firebase-project-id" type="text" autocomplete="off" placeholder="your-project-id" class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
-                                </label>
-                                <label class="text-[10px] font-bold uppercase tracking-wide text-gray-500">Auth Domain
-                                    <input id="firebase-auth-domain" type="text" autocomplete="off" placeholder="your-project.firebaseapp.com" class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
-                                </label>
-                                <label class="text-[10px] font-bold uppercase tracking-wide text-gray-500">App ID
-                                    <input id="firebase-app-id" type="text" autocomplete="off" placeholder="1:...:web:..." class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
-                                </label>
-                                <label class="text-[10px] font-bold uppercase tracking-wide text-gray-500 sm:col-span-2">Messaging Sender ID <span class="normal-case font-medium">(optional)</span>
-                                    <input id="firebase-sender-id" type="text" autocomplete="off" placeholder="Sender ID" class="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs normal-case">
-                                </label>
-                            </div>
-
-                            <div class="rounded-xl border border-blue-500/20 bg-white/70 dark:bg-gray-950/50 p-4 space-y-3">
-                                <div>
-                                    <h5 class="text-xs font-extrabold text-gray-900 dark:text-white"><i class="fa-solid fa-user-lock text-blue-500 mr-1.5"></i>Verified account access</h5>
-                                    <p class="text-[10px] text-gray-500 mt-1">Use your own account. Email verification is required before this app loads or synchronises cloud records.</p>
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <input id="firebase-email" type="email" autocomplete="username" placeholder="Account email address" class="px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs">
-                                    <input id="firebase-password" type="password" autocomplete="current-password" placeholder="Password (minimum 6 characters)" class="px-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs">
-                                </div>
-                                <div class="flex flex-wrap gap-2">
-                                    <button type="button" onclick="saveFirebaseConfigAndConnect()" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Save Configuration</button>
-                                    <button type="button" onclick="firebaseCreateAccount()" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Create Account</button>
-                                    <button type="button" onclick="firebaseSignIn()" class="px-4 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold">Sign In</button>
-                                    <button type="button" onclick="firebaseResendVerification()" class="px-4 py-2.5 rounded-lg border border-blue-500/30 text-blue-700 dark:text-blue-300 text-xs font-bold">Resend Verification</button>
-                                    <button type="button" onclick="firebaseResetPassword()" class="px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-xs font-bold">Reset Password</button>
-                                    <button type="button" onclick="firebaseSignOut()" class="px-4 py-2.5 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white text-xs font-bold">Sign Out</button>
-                                </div>
-                                <p id="firebase-account-status" aria-live="polite" class="text-[11px] text-gray-500">Enter your Firebase web app configuration, then create an account or sign in. Cloud access is restricted to a verified account.</p>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
-                                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-lock mr-1"></i> Privacy & confidentiality</p>
-                                    <p class="text-[11px] text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">Each signed-in account reads and writes only inside its own user data path. Do not share passwords, client information, exports or access to trusted devices.</p>
-                                </div>
-                                <div class="rounded-xl border border-blue-500/20 bg-blue-500/5 p-4">
-                                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300"><i class="fa-solid fa-fingerprint mr-1"></i> Integrity & authenticity</p>
-                                    <p class="text-[11px] text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">Authentication identifies the account. Firestore Security Rules enforce account ownership. Keep audit history and backups, and review unexpected changes promptly.</p>
-                                </div>
-                            </div>
-
-                            <details class="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
-                                <summary class="cursor-pointer select-none px-4 py-3 text-xs font-bold text-gray-800 dark:text-gray-200">Deployment requirement: Firestore Security Rules</summary>
-                                <div class="px-4 pb-4 space-y-3">
-                                    <p class="text-[11px] text-gray-500 leading-relaxed">Publish these rules in Firebase Console → Firestore Database → Rules. They deny public access and allow a signed-in user to access only documents under their own <code>users/{userId}</code> path. Do not rely on the interface alone for database security.</p>
-                                    <pre id="firebase-security-rules" class="max-h-72 overflow-auto whitespace-pre text-[10px] leading-relaxed rounded-lg bg-gray-950 text-emerald-300 p-3">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read, write: if request.auth != null
-                         && request.auth.uid == userId;
-    }
-    match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null
-                         && request.auth.uid == userId;
-    }
-    // All other paths are denied by default.
-  }
-}</pre>
-                                    <button type="button" onclick="copyFirebaseSecurityRules()" class="px-3 py-2 rounded-lg bg-gray-900 dark:bg-gray-700 text-white text-[11px] font-bold"><i class="fa-regular fa-copy mr-1"></i> Copy Security Rules</button>
-                                    <p class="text-[10px] text-amber-700 dark:text-amber-300"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Publish and test the rules in your Firebase project. Until then, the app cannot guarantee that cloud data is private.</p>
-                                </div>
-                            </details>
-
-                            <p class="text-[10px] text-gray-500 leading-relaxed"><i class="fa-solid fa-circle-info mr-1 text-blue-500"></i> Firebase web configuration values identify your project; they are not passwords. Security depends on Authentication, correctly published Firestore Rules, account protection and secure device practices. Local browser backups remain on this device and are not protected by Firestore Rules.</p>
-                        </section>
-
-
-
-                    </div>
-                </section>
-
                 <!-- TAB 10: APP SETTINGS -->
                 <section id="tab-settings" class="tab-content hidden max-w-4xl mx-auto space-y-6">
                     <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 lg:p-8 shadow-sm space-y-8">
                         <div>
                             <h3 class="text-xl font-bold text-gray-900 dark:text-white">Application Settings & Configuration</h3>
-                            <p class="text-xs text-gray-500">Manage currency preferences, visual appearance, font size, and local offline data.</p>
+                            <p class="text-xs text-gray-500">Manage currency preferences, visual appearance, font size, and your local database.</p>
                         </div>
 
                         <!-- 1. Currency Setting -->
@@ -1087,9 +977,9 @@ service cloud.firestore {
 
                         <!-- Local offline data storage -->
                         <div class="p-5 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 space-y-2">
-                            <h4 class="font-bold text-sm text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-hard-drive mr-2"></i>Offline Backup & Cache</h4>
-                            <p class="text-xs text-gray-500">A local copy is maintained for offline access. When Firebase is connected, changes are synchronized with your private cloud account. Export backups regularly as an additional safeguard.</p>
-                            <span id="local-storage-status" class="text-xs font-bold text-emerald-600">Local backup active</span>
+                            <h4 class="font-bold text-sm text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-hard-drive mr-2"></i>Local Database Storage</h4>
+                            <p class="text-xs text-gray-500">All business data is stored in this browser on this device using local storage. No Firebase or cloud database connection is used. Export JSON backups regularly to protect your data.</p>
+                            <span id="local-storage-status" class="text-xs font-bold text-emerald-600">Local database active</span>
                         </div>
 
                         <!-- 5. Backup & Restore Data (Local JSON) -->
@@ -1293,17 +1183,6 @@ service cloud.firestore {
         let revenueChart = null;
         let peakChart = null;
         let biFinancialChart = null;
-        let db = null;
-        let unsubscribeSnapshot = null;
-        let firebaseAuth = null;
-        let firebaseUser = null;
-        let cloudSyncReady = false;
-        let applyingCloudSnapshot = false;
-        let cloudSaveTimer = null;
-        let cloudListeners = [];
-        const FIREBASE_CONFIG_KEY = 'mddr_firebase_config_v1';
-        const CLOUD_COLLECTIONS = ['records','clients','expenses','savings','inventory','stockMovements','bookings','projects','classroomAgenda','auditLog'];
-        const CLOUD_COLLECTION_PATH = name => db.collection('users').doc(firebaseUser.uid).collection('appData').doc(name).collection('items');
 
         window.onload = function() {
             initLiveClock();
@@ -1341,10 +1220,13 @@ service cloud.firestore {
             refreshAllViews();
             toggleBookingProductControls();
             const sidebarStatus = document.getElementById('sidebar-cloud-status');
-            if(sidebarStatus) sidebarStatus.innerHTML = '<i class="fa-solid fa-hard-drive text-emerald-500"></i> Offline • Saved Locally';
+            if(sidebarStatus) sidebarStatus.innerHTML = '<i class="fa-solid fa-hard-drive text-emerald-500"></i> Local database • Ready';
             switchTab('dashboard');
-            loadFirebaseConfigForm();
-            initializeFirebaseFromSavedConfig();
+            saveState();
+            const localStatus = document.getElementById('sidebar-cloud-status');
+            if(localStatus) localStatus.innerHTML = '<i class="fa-solid fa-hard-drive text-emerald-500"></i> Local Database';
+            const storageLabel = document.getElementById('sidebar-storage-label');
+            if(storageLabel) storageLabel.textContent = 'Local Only';
         };
 
         // --- TOAST NOTIFICATION SYSTEM ---
@@ -1366,19 +1248,19 @@ service cloud.firestore {
             }, 4000);
         }
 
-        // --- LOCAL + FIRESTORE CLOUD PERSISTENCE ---
+        // --- LOCAL DATABASE PERSISTENCE ---
         function saveState() {
             try {
                 localStorage.setItem('mddr_offline_state_v1', JSON.stringify(state));
                 const sidebarStatus = document.getElementById('sidebar-cloud-status');
-                if(sidebarStatus && !cloudSyncReady) sidebarStatus.innerHTML = '<i class="fa-solid fa-hard-drive text-emerald-500"></i> Local backup saved';
+                if(sidebarStatus) sidebarStatus.innerHTML = '<i class="fa-solid fa-hard-drive text-emerald-500"></i> Local Database';
+                const storageLabel = document.getElementById('sidebar-storage-label');
+                if(storageLabel) storageLabel.textContent = 'Local Only';
+                const localStatus = document.getElementById('local-storage-status');
+                if(localStatus) localStatus.textContent = 'Local database active · Saved in this browser';
             } catch(err) {
-                console.error('Local save failed:', err);
+                console.error('Local database save failed:', err);
                 showToast('Unable to save locally. Export a backup and free browser storage space.', 'alert');
-            }
-            if (cloudSyncReady && !applyingCloudSnapshot) {
-                clearTimeout(cloudSaveTimer);
-                cloudSaveTimer = setTimeout(() => syncStateToFirestore(), 700);
             }
         }
 
@@ -1441,7 +1323,7 @@ service cloud.firestore {
                 expenses: "Operational Expenses & Net Profit",
                 reports: "Official Financial Report Generator",
                 audit: "System Audit Trail & Security Log",
-                cloud: "Firebase Cloud Database",
+                cloud: "Local Database",
                 settings: "Application Settings & Configuration"
             };
             document.getElementById('page-title').textContent = titles[tabId] || "Muhikira Darcie";
@@ -3389,7 +3271,7 @@ service cloud.firestore {
             set('project-kpi-completed',projects.filter(p=>p.status==='Completed').length);
             set('project-kpi-budget',formatMoney(totalBudget));
             const syncBadge=document.getElementById('project-live-sync-status');
-            if(syncBadge){syncBadge.className=cloudSyncReady?'text-[10px] font-bold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20':'text-[10px] font-bold px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-600 border border-amber-500/20';syncBadge.innerHTML=cloudSyncReady?'<i class="fa-solid fa-cloud-arrow-up mr-1"></i> FIRESTORE LIVE SYNC':'<i class="fa-solid fa-hard-drive mr-1"></i> LOCAL MODE';}
+            if(syncBadge){syncBadge.className='text-[10px] font-bold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20';syncBadge.innerHTML='<i class="fa-solid fa-hard-drive mr-1"></i> LOCAL DATABASE';}
             const activityFeed=document.getElementById('project-activity-feed');
             if(activityFeed){
                 const events=projects.flatMap(p=>(p.activity||[]).map(a=>({...a,projectName:p.name,projectId:p.id}))).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))).slice(0,12);
@@ -3774,383 +3656,7 @@ service cloud.firestore {
             reader.readAsText(file);
         }
 
-        // --- FIREBASE CONFIGURATION, AUTHENTICATION AND REAL-TIME SYNC ---
-        let cloudBaseline = null;
-        let cloudInitialLoads = {};
-        let cloudSyncInProgress = false;
-
-        function firebaseSetStatus(message, connected=false, error=false) {
-            const status = document.getElementById('sidebar-cloud-status');
-            const badge = document.getElementById('firebase-connection-badge');
-            const account = document.getElementById('firebase-account-status');
-            if(status) status.innerHTML = connected
-                ? '<i class="fa-solid fa-cloud text-emerald-500"></i> Cloud • Synced'
-                : error ? '<i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Cloud error'
-                : '<i class="fa-solid fa-hard-drive text-amber-500"></i> Local backup';
-            if(badge) {
-                badge.textContent = connected ? 'Cloud connected' : error ? 'Connection issue' : 'Not connected';
-                badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full ' +
-                    (connected ? 'bg-emerald-500/10 text-emerald-600' : error ? 'bg-rose-500/10 text-rose-600' : 'bg-amber-500/10 text-amber-600');
-            }
-            if(account && message) account.textContent = message;
-        }
-
-        function getFirebaseConfigFromForm() {
-            return {
-                apiKey: document.getElementById('firebase-api-key')?.value.trim() || '',
-                authDomain: document.getElementById('firebase-auth-domain')?.value.trim() || '',
-                projectId: document.getElementById('firebase-project-id')?.value.trim() || '',
-                storageBucket: '',
-                messagingSenderId: document.getElementById('firebase-sender-id')?.value.trim() || '',
-                appId: document.getElementById('firebase-app-id')?.value.trim() || ''
-            };
-        }
-
-        function loadFirebaseConfigForm() {
-            try {
-                const config = JSON.parse(localStorage.getItem(FIREBASE_CONFIG_KEY) || 'null');
-                if(!config) return;
-                document.getElementById('firebase-api-key').value = config.apiKey || '';
-                document.getElementById('firebase-auth-domain').value = config.authDomain || '';
-                document.getElementById('firebase-project-id').value = config.projectId || '';
-                document.getElementById('firebase-sender-id').value = config.messagingSenderId || '';
-                document.getElementById('firebase-app-id').value = config.appId || '';
-            } catch(error) { console.warn('Could not load Firebase configuration.', error); }
-        }
-
-        function initializeFirebaseFromSavedConfig() {
-            let config;
-            try { config = JSON.parse(localStorage.getItem(FIREBASE_CONFIG_KEY) || 'null'); }
-            catch(error) { config = null; }
-            if(!config || !config.apiKey || !config.projectId || !config.appId) {
-                firebaseSetStatus('Add your Firebase web app configuration to enable cloud sync.');
-                return;
-            }
-            try {
-                if(!firebase.apps.length) firebase.initializeApp(config);
-                firebaseAuth = firebase.auth();
-                db = firebase.firestore();
-                firebaseAuth.onAuthStateChanged(user => {
-                    cloudListeners.forEach(unsubscribe => { try { unsubscribe(); } catch(e) {} });
-                    cloudListeners = [];
-                    cloudSyncReady = false;
-                    cloudBaseline = null;
-                    if(user && user.emailVerified) {
-                        firebaseUser = user;
-                        startFirestoreListeners();
-                    } else {
-                        firebaseUser = null;
-                        if(user && !user.emailVerified) {
-                            firebaseSetStatus('Email verification is required. Verify your email, then sign in.', false, true);
-                        } else {
-                            firebaseSetStatus('Firebase is configured. Sign in with your verified account to access private cloud data.');
-                        }
-                    }
-                });
-                firebaseSetStatus('Firebase configured. Sign in with your account to start synchronization.');
-            } catch(error) {
-                console.error('Firebase initialization failed:', error);
-                firebaseSetStatus('Firebase setup failed: ' + error.message, false, true);
-            }
-        }
-
-        function saveFirebaseConfigAndConnect() {
-            const config = getFirebaseConfigFromForm();
-            if(!config.apiKey || !config.authDomain || !config.projectId || !config.appId) {
-                showToast('Enter API Key, Auth Domain, Project ID and App ID.', 'alert');
-                return;
-            }
-            try { localStorage.setItem(FIREBASE_CONFIG_KEY, JSON.stringify(config)); }
-            catch(error) { showToast('Could not save Firebase configuration in this browser.', 'alert'); return; }
-            if(firebase.apps.length) {
-                showToast('Configuration saved. Reload the app to apply a different Firebase project.', 'info');
-                firebaseSetStatus('Configuration saved. Reload this page to apply the Firebase project settings.');
-                return;
-            }
-            initializeFirebaseFromSavedConfig();
-            showToast('Firebase configuration saved.', 'success');
-        }
-
-        async function firebaseCreateAccount() {
-            if(!firebaseAuth) initializeFirebaseFromSavedConfig();
-            const email = document.getElementById('firebase-email').value.trim();
-            const password = document.getElementById('firebase-password').value;
-            if(!firebaseAuth) { showToast('Save valid Firebase configuration first.', 'alert'); return; }
-            if(!email || password.length < 6) { showToast('Enter a valid email and a password of at least 6 characters.', 'alert'); return; }
-            try {
-                const credential = await firebaseAuth.createUserWithEmailAndPassword(email, password);
-                await credential.user.sendEmailVerification();
-                await firebaseAuth.signOut();
-                showToast('Account created. Check your email and verify it before signing in.', 'success');
-                firebaseSetStatus('Verification email sent. Verify your email address, then sign in to enable cloud access.');
-            } catch(error) {
-                console.error(error);
-                showToast(firebaseAuthErrorMessage(error), 'alert');
-            }
-        }
-
-        async function firebaseSignIn() {
-            if(!firebaseAuth) initializeFirebaseFromSavedConfig();
-            const email = document.getElementById('firebase-email').value.trim();
-            const password = document.getElementById('firebase-password').value;
-            if(!firebaseAuth) { showToast('Save valid Firebase configuration first.', 'alert'); return; }
-            if(!email || !password) { showToast('Enter your account email and password.', 'alert'); return; }
-            try {
-                const credential = await firebaseAuth.signInWithEmailAndPassword(email, password);
-                await credential.user.reload();
-                if(!credential.user.emailVerified) {
-                    await credential.user.sendEmailVerification();
-                    await firebaseAuth.signOut();
-                    firebaseSetStatus('Your email is not verified. A new verification email has been sent.', false, true);
-                    showToast('Verify your email before accessing cloud data.', 'alert');
-                    return;
-                }
-                showToast('Verified account accepted. Connecting to Firestore...', 'success');
-            } catch(error) {
-                console.error(error);
-                showToast(firebaseAuthErrorMessage(error), 'alert');
-            }
-        }
-
-        async function firebaseResendVerification() {
-            if(!firebaseAuth) initializeFirebaseFromSavedConfig();
-            const email = document.getElementById('firebase-email').value.trim();
-            const password = document.getElementById('firebase-password').value;
-            if(!firebaseAuth || !email || !password) {
-                showToast('Enter your account email and password first.', 'alert');
-                return;
-            }
-            try {
-                const credential = await firebaseAuth.signInWithEmailAndPassword(email, password);
-                await credential.user.reload();
-                if(credential.user.emailVerified) {
-                    showToast('This email is already verified. Sign in to continue.', 'success');
-                } else {
-                    await credential.user.sendEmailVerification();
-                    showToast('Verification email sent. Check your inbox.', 'success');
-                }
-                await firebaseAuth.signOut();
-            } catch(error) {
-                showToast(firebaseAuthErrorMessage(error), 'alert');
-            }
-        }
-
-        async function firebaseResetPassword() {
-            if(!firebaseAuth) initializeFirebaseFromSavedConfig();
-            const email = document.getElementById('firebase-email').value.trim();
-            if(!firebaseAuth || !email) {
-                showToast('Enter your account email address first.', 'alert');
-                return;
-            }
-            try {
-                await firebaseAuth.sendPasswordResetEmail(email);
-                showToast('Password reset instructions sent to your email.', 'success');
-            } catch(error) {
-                showToast(firebaseAuthErrorMessage(error), 'alert');
-            }
-        }
-
-        async function copyFirebaseSecurityRules() {
-            const rules = document.getElementById('firebase-security-rules')?.textContent || '';
-            try {
-                await navigator.clipboard.writeText(rules);
-                showToast('Firestore Security Rules copied.', 'success');
-            } catch(error) {
-                const field = document.createElement('textarea');
-                field.value = rules;
-                document.body.appendChild(field);
-                field.select();
-                const copied = document.execCommand('copy');
-                field.remove();
-                showToast(copied ? 'Firestore Security Rules copied.' : 'Select and copy the rules manually.', copied ? 'success' : 'alert');
-            }
-        }
-
-        async function firebaseSignOut() {
-            if(!firebaseAuth) return;
-            try {
-                await firebaseAuth.signOut();
-                cloudSyncReady = false;
-                cloudBaseline = null;
-                firebaseUser = null;
-                cloudListeners.forEach(unsubscribe => { try { unsubscribe(); } catch(e) {} });
-                cloudListeners = [];
-                firebaseSetStatus('Signed out. This device will continue saving locally.');
-                showToast('Signed out of Firebase.', 'success');
-            } catch(error) { showToast(firebaseAuthErrorMessage(error), 'alert'); }
-        }
-
-        function cloudClone(value) {
-            return JSON.parse(JSON.stringify(value));
-        }
-
-        function cloudCollectionValues(name) {
-            if(name === 'reportJournals') {
-                return Object.entries(state.reportJournals || {}).map(([key,value]) => ({...value, id:key, _journalKey:key}));
-            }
-            return Array.isArray(state[name]) ? state[name] : [];
-        }
-
-        function applyCloudCollection(name, docs) {
-            const values = docs.map(doc => {
-                const data = {...doc.data()};
-                delete data._cloudOrder;
-                delete data._cloudUpdatedAt;
-                if(name === 'reportJournals') {
-                    const key = data._journalKey || doc.id;
-                    delete data._journalKey;
-                    return [key, data];
-                }
-                return data;
-            });
-            if(name === 'reportJournals') state.reportJournals = Object.fromEntries(values);
-            else state[name] = values;
-        }
-
-        async function writeInitialCloudCollection(name, values) {
-            const collection = CLOUD_COLLECTION_PATH(name);
-            for(let offset=0; offset<values.length; offset+=400) {
-                const batch = db.batch();
-                values.slice(offset, offset+400).forEach((item,index) => {
-                    const rawId = name === 'reportJournals' ? item._journalKey : item.id;
-                    const id = cloudDocId(rawId, `${name}-${offset+index}`);
-                    const data = {...item, _cloudOrder:offset+index, _cloudUpdatedAt:Date.now()};
-                    batch.set(collection.doc(id), data);
-                });
-                await batch.commit();
-            }
-        }
-
-        function startFirestoreListeners() {
-            if(!firebaseUser || !db) return;
-            cloudListeners.forEach(unsubscribe => { try { unsubscribe(); } catch(e) {} });
-            cloudListeners = [];
-            cloudSyncReady = false;
-            cloudInitialLoads = {};
-            const allNames = [...CLOUD_COLLECTIONS, 'reportJournals', 'appSettings'];
-            allNames.forEach(name => cloudInitialLoads[name] = false);
-
-            CLOUD_COLLECTIONS.concat(['reportJournals']).forEach(name => {
-                const ref = CLOUD_COLLECTION_PATH(name);
-                const unsubscribe = ref.onSnapshot(async snapshot => {
-                    const isFirst = !cloudInitialLoads[name];
-                    applyingCloudSnapshot = true;
-                    try {
-                        if(isFirst && snapshot.empty) {
-                            const localValues = cloudCollectionValues(name);
-                            if(localValues.length) await writeInitialCloudCollection(name, localValues);
-                            else applyCloudCollection(name, []);
-                        } else {
-                            const ordered = snapshot.docs.slice().sort((a,b) =>
-                                (Number(a.data()._cloudOrder)||0) - (Number(b.data()._cloudOrder)||0));
-                            applyCloudCollection(name, ordered);
-                        }
-                        if(cloudBaseline) {
-                            if(name === 'reportJournals') cloudBaseline.reportJournals = cloudClone(state.reportJournals || {});
-                            else cloudBaseline[name] = cloudClone(state[name] || []);
-                        }
-                        refreshAllViews();
-                        try { localStorage.setItem('mddr_offline_state_v1', JSON.stringify(state)); } catch(e) {}
-                    } catch(error) {
-                        console.error('Firestore collection load failed:', name, error);
-                        firebaseSetStatus('Could not load ' + name + ': ' + error.message, false, true);
-                    } finally {
-                        cloudInitialLoads[name] = true;
-                        applyingCloudSnapshot = false;
-                        finishCloudInitialLoad();
-                    }
-                }, error => {
-                    console.error('Firestore listener error:', error);
-                    firebaseSetStatus('Firestore access denied or unavailable: ' + error.message, false, true);
-                });
-                cloudListeners.push(unsubscribe);
-            });
-
-            const settingsRef = db.collection('users').doc(firebaseUser.uid).collection('appData').doc('settings');
-            cloudListeners.push(settingsRef.onSnapshot(snapshot => {
-                applyingCloudSnapshot = true;
-                if(snapshot.exists) {
-                    const settings = snapshot.data();
-                    if(settings.currency) state.currency = settings.currency;
-                    if(settings.fontSize) state.fontSize = settings.fontSize;
-                    if(cloudBaseline) {
-                        cloudBaseline.currency = state.currency;
-                        cloudBaseline.fontSize = state.fontSize;
-                    }
-                    refreshAllViews();
-                    try { localStorage.setItem('mddr_offline_state_v1', JSON.stringify(state)); } catch(e) {}
-                }
-                cloudInitialLoads.appSettings = true;
-                applyingCloudSnapshot = false;
-                finishCloudInitialLoad();
-            }, error => {
-                console.error('Firestore settings listener error:', error);
-                firebaseSetStatus('Could not read cloud settings: ' + error.message, false, true);
-            }));
-            firebaseSetStatus('Signed in as ' + firebaseUser.email + '. Loading your cloud data...');
-        }
-
-        function finishCloudInitialLoad() {
-            if(cloudSyncReady || !Object.values(cloudInitialLoads).every(Boolean)) return;
-            cloudSyncReady = true;
-            cloudBaseline = cloudClone(state);
-            try { localStorage.setItem('mddr_offline_state_v1', JSON.stringify(state)); } catch(e) {}
-            refreshAllViews();
-            firebaseSetStatus('Connected as ' + (firebaseUser.email || firebaseUser.uid) + '. Your data is synchronized.', true);
-            syncStateToFirestore(); // Also persist account-level settings on first connection.
-            showToast('Firestore connected. Your business data is now syncing.', 'success');
-        }
-
-        async function syncStateToFirestore() {
-            if(!cloudSyncReady || !firebaseUser || !db || cloudSyncInProgress || applyingCloudSnapshot) return;
-            cloudSyncInProgress = true;
-            try {
-                const previous = cloudBaseline || {};
-                const names = CLOUD_COLLECTIONS.concat(['reportJournals']);
-                for(const name of names) {
-                    const before = name === 'reportJournals'
-                        ? Object.entries(previous.reportJournals || {}).map(([id,value])=>({id,value}))
-                        : (previous[name] || []).map(item=>({id:item.id,value:item}));
-                    const current = name === 'reportJournals'
-                        ? Object.entries(state.reportJournals || {}).map(([id,value])=>({id,value}))
-                        : (state[name] || []).map(item=>({id:item.id,value:item}));
-                    const beforeMap = new Map(before.map(x=>[String(x.id), JSON.stringify(x.value)]));
-                    const currentMap = new Map(current.map(x=>[String(x.id), JSON.stringify(x.value)]));
-                    const ref = CLOUD_COLLECTION_PATH(name);
-                    const operations = [];
-                    current.forEach((entry,index) => {
-                        const id = cloudDocId(entry.id, `${name}-${index}`);
-                        if(beforeMap.get(String(entry.id)) !== JSON.stringify(entry.value)) {
-                            const data = name === 'reportJournals'
-                                ? {...entry.value, _journalKey:String(entry.id), _cloudOrder:index, _cloudUpdatedAt:Date.now()}
-                                : {...entry.value, _cloudOrder:index, _cloudUpdatedAt:Date.now()};
-                            operations.push({type:'set', ref:ref.doc(id), data});
-                        }
-                    });
-                    before.forEach(entry => {
-                        if(!currentMap.has(String(entry.id))) operations.push({type:'delete', ref:ref.doc(cloudDocId(entry.id, entry.id))});
-                    });
-                    for(let offset=0; offset<operations.length; offset+=450) {
-                        const batch = db.batch();
-                        operations.slice(offset,offset+450).forEach(op => {
-                            if(op.type==='set') batch.set(op.ref,op.data);
-                            else batch.delete(op.ref);
-                        });
-                        await batch.commit();
-                    }
-                }
-                const settingsRef = db.collection('users').doc(firebaseUser.uid).collection('appData').doc('settings');
-                await settingsRef.set({currency:state.currency || 'RWF', fontSize:state.fontSize || 'md', updatedAt:Date.now()},{merge:true});
-                cloudBaseline = cloudClone(state);
-                firebaseSetStatus('All changes saved to Firestore.', true);
-            } catch(error) {
-                console.error('Firestore sync failed:', error);
-                firebaseSetStatus('Cloud sync failed: ' + error.message + '. Local copy is safe.', false, true);
-                showToast('Cloud sync failed. Your local backup is safe; check Firebase rules and connection.', 'alert');
-            } finally {
-                cloudSyncInProgress = false;
-            }
-        }
+        // Firebase and Local Database have been removed. All application data is persisted locally.
 
     </script>
 </body>
